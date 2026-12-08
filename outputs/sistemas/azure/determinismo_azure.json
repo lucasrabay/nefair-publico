@@ -1,0 +1,33 @@
+{
+ "system": "azure",
+ "protocolo": "200 primeiras janelas em ordem de window_id, 3 execuções",
+ "arquivos": {
+  "outputs/asr/transcricoes_informante_azure.jsonl": "211af1d02de91149fac74897216739ab4b89f8c1ca6220a1d0b02d26480936e9",
+  "outputs/asr/transcricoes_informante_azure_det1.jsonl": "b10573ffbbfbc300e7871bcf12a1aebb4630db43ff7e34937c7876fbc641128b",
+  "outputs/asr/transcricoes_informante_azure_det2.jsonl": "0c0894bb347778a6dd66bc641a5358e5471386ccd7b4e5f5c0c119a4d60fbfdc"
+ },
+ "det1_det2_bytes_identicos": false,
+ "janelas_identicas_nas_tres": 200,
+ "transcricoes_identicas": 600,
+ "transcricoes_comparadas": 600,
+ "comparacoes": {
+  "principal_x_det1": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  },
+  "principal_x_det2": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  },
+  "det1_x_det2": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  }
+ }
+}

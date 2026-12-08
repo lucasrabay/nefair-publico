@@ -1,0 +1,48 @@
+{
+ "regra": "docs/preregistro_familias_asr.md §9",
+ "fixado_em": "2026-11-07T16:21:46.553629+00:00",
+ "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/5db5e596-9301-48b2-a8f7-3b7fe5adb50e?api-version=2025-10-15",
+ "displayName": "20250815",
+ "description": "pt-BR base model",
+ "createdDateTime": "2025-08-31T22:08:08Z",
+ "deprecationDates": {
+  "adaptationDateTime": "2027-01-15T00:00:00Z",
+  "transcriptionDateTime": "2027-10-15T00:00:00Z"
+ },
+ "supportedOutputFormats": [
+  "Display",
+  "Lexical"
+ ],
+ "mais_novos_excluidos": [
+  {
+   "displayName": "20251212 Batch Non-verbatim Display Transcription GPU",
+   "createdDateTime": "2025-12-19T01:53:06Z",
+   "locale": "pt-BR",
+   "supportedOutputFormats": [
+    "Display"
+   ],
+   "supportsTranscriptionsSubmit": false,
+   "motivo": "sem saída Lexical"
+  },
+  {
+   "displayName": "20260720 Ingraph S2S model",
+   "createdDateTime": "2026-08-03T07:54:02Z",
+   "locale": "pt-BR",
+   "supportedOutputFormats": [
+    "Display"
+   ],
+   "supportsTranscriptionsSubmit": false,
+   "motivo": "sem saída Lexical"
+  },
+  {
+   "displayName": "20261013 Ingraph S2S model (Highland)",
+   "createdDateTime": "2026-10-28T03:53:04Z",
+   "locale": "pt-BR",
+   "supportedOutputFormats": [
+    "Display"
+   ],
+   "supportsTranscriptionsSubmit": false,
+   "motivo": "sem saída Lexical"
+  }
+ ]
+}

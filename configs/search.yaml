@@ -1,0 +1,59 @@
+# Experimento de busca. Parametros fixados em
+# docs/preregistro_busca.md ANTES de qualquer leitura de saida de ASR para busca.
+# Mudar um valor daqui depois do primeiro resultado e desvio do pre-registro e
+# entra na secao 12 daquele arquivo, com data e motivo.
+#
+# O bootstrap NAO esta aqui: vem do bloco `wer_bootstrap` de configs/analysis.yaml,
+# o mesmo de todas as analises de WER.
+
+versao: v1
+
+# O conjunto de chaves e o do scripts/11 (analysis/retrieval_keys.py). A impressao
+# digital e conferida pelos scripts 25 e 26, que param se ela diferir.
+chaves:
+  quantil_de_massa: 0.25
+  guarda: true
+  sha256: 09718a5631100faf2de5f3bfde6b7d31efdea7e408acad7f9127d59fdff8c3c1
+
+# BM25 Okapi. idf = ln(1 + (N - df + 0.5) / (df + 0.5)), com df e avgdl do indice
+# consultado. Ordem: pontuacao decrescente, depois o id do documento crescente.
+motor:
+  nome: bm25_okapi
+  k1: 1.2
+  b: 0.75
+  tolerancia_de_empate: 1.0e-12
+
+# P1: consulta de um termo-chave com df <= df_max na referencia; falha = a janela
+# relevante fora dos top_k primeiros no indice do sistema.
+primario:
+  df_max: 10
+  top_k: 10
+
+secundarios:
+  # S1: item conhecido estrito.
+  item_conhecido:
+    df: 1
+    top_k: [1, 10]
+  # S2: pares consecutivos e disjuntos dos termos elegiveis da janela, ordenados
+  # pelo sha256 de "<window_id>|<termo>".
+  dois_termos:
+    termos_por_consulta: 2
+    max_consultas_por_janela: 5
+    top_k: [1, 10]
+  # S3: documento = as janelas do falante concatenadas em ordem de window_id.
+  documento_falante:
+    df_max: 10
+    top_k: 10
+  # S4: sem acento e sem `s` final, a regra de `diacritico` e `plural_s` do scripts/09.
+  analisador_tolerante:
+    df_max: 10
+    top_k: 10
+
+portao:
+  n_documentos: 1602
+  # G2: taxa agregada de P1 entre ancora_min e ancora_max vezes a taxa agregada de
+  # chaves erradas do mesmo sistema (retrieval_keys_por_janela_v1.csv).
+  ancora_min: 0.5
+  ancora_max: 2.0
+  # Abaixo disto o desfecho e reportado como "no piso".
+  piso_de_falha_agregada: 0.01

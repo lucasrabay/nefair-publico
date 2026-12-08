@@ -1,0 +1,271 @@
+{
+ "normalizer_version": "v1",
+ "coverage": {
+  "n_with_stratum": 151,
+  "n_total": 165,
+  "by_provenance": {
+   "recuperado": 104,
+   "registrado": 47
+  }
+ },
+ "composition_imbalance_dp": 0.3114495798319328,
+ "bootstrap": {
+  "n_resamples": 5000,
+  "seed": 20261026,
+  "stratify_by": "region",
+  "ci_level": 0.95
+ },
+ "key_definition": {
+  "mass_quantile": 0.25,
+  "freq_cutoff": 52
+ },
+ "gaps": {
+  "WER": {
+   "field": "WER",
+   "crude_pp": 6.695683475478143,
+   "standardized_pp": 5.53012527475204,
+   "explained_pp": 1.1655582007261032,
+   "ci_lo_pp": 2.0495722821410225,
+   "ci_hi_pp": 9.08146687260084,
+   "crosses_zero": false,
+   "frac_positive": 0.999,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 31.66585458285962,
+     "SE": 26.41648582666486
+    },
+    "baixa": {
+     "NE": 35.54595178607604,
+     "SE": 28.8347128815313
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 32.41103881394092,
+   "standardized_se_pct": 26.880913539188878,
+   "ratio": 1.2057268353878612,
+   "ratio_ci_lo": 1.0748277438142262,
+   "ratio_ci_hi": 1.3446267496824504
+  },
+  "S": {
+   "field": "S",
+   "crude_pp": 5.377062380088734,
+   "standardized_pp": 4.390381858688616,
+   "explained_pp": 0.9866805214001184,
+   "ci_lo_pp": 2.1043619022121662,
+   "ci_hi_pp": 6.775791798656454,
+   "crosses_zero": false,
+   "frac_positive": 1.0,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 18.959449948568025,
+     "SE": 14.81164383561644
+    },
+    "baixa": {
+     "NE": 22.24998311837396,
+     "SE": 16.839110191412313
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 19.591406650053933,
+   "standardized_se_pct": 15.201024791365317,
+   "ratio": 1.2888214392744428,
+   "ratio_ci_lo": 1.1368751001778792,
+   "ratio_ci_hi": 1.4528068738612288
+  },
+  "I": {
+   "field": "I",
+   "crude_pp": 0.41613659017327165,
+   "standardized_pp": 0.35874300291654937,
+   "explained_pp": 0.05739358725672228,
+   "ci_lo_pp": 0.0013591051065612743,
+   "ci_hi_pp": 0.7951965334406527,
+   "crosses_zero": false,
+   "frac_positive": 0.975,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 1.6079259379567974,
+     "SE": 1.2494913874949138
+    },
+    "baixa": {
+     "NE": 1.782699709636032,
+     "SE": 1.4226590791515779
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 1.641491761656783,
+   "standardized_se_pct": 1.2827487587402335,
+   "ratio": 1.2796673943141172,
+   "ratio_ci_lo": 1.0011015195360524,
+   "ratio_ci_hi": 1.637967322620067
+  },
+  "D": {
+   "field": "D",
+   "crude_pp": 0.902484505216139,
+   "standardized_pp": 0.7810004131468706,
+   "explained_pp": 0.12148409206926836,
+   "ci_lo_pp": -0.6026020846505609,
+   "ci_hi_pp": 2.0617716250769615,
+   "crosses_zero": true,
+   "frac_positive": 0.8722,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 11.098478696334794,
+     "SE": 10.355350603553507
+    },
+    "baixa": {
+     "NE": 11.51326895806604,
+     "SE": 10.572943610967409
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 11.1781404022302,
+   "standardized_se_pct": 10.397139989083328,
+   "ratio": 1.075116850784629,
+   "ratio_ci_lo": 0.9431559847034185,
+   "ratio_ci_hi": 1.2044766103813949
+  },
+  "MER": {
+   "field": "MER",
+   "crude_pp": 6.476802024364348,
+   "standardized_pp": 5.346758222377767,
+   "explained_pp": 1.1300438019865808,
+   "ci_lo_pp": 1.9430452796917392,
+   "ci_hi_pp": 8.765949410451759,
+   "crosses_zero": false,
+   "frac_positive": 0.9988,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 31.164748508098896,
+     "SE": 26.09048743323119
+    },
+    "baixa": {
+     "NE": 34.92337291846348,
+     "SE": 28.43024738587095
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 31.88660352730799,
+   "standardized_se_pct": 26.53984530493022,
+   "ratio": 1.2014615443664443,
+   "ratio_ci_lo": 1.071941228750208,
+   "ratio_ci_hi": 1.3377686725666884
+  },
+  "CHAVES": {
+   "field": "WER",
+   "crude_pp": 9.026546080811205,
+   "standardized_pp": 7.209012845287893,
+   "explained_pp": 1.8175332355233111,
+   "ci_lo_pp": 2.8597520598478288,
+   "ci_hi_pp": 11.446032879235343,
+   "crosses_zero": false,
+   "frac_positive": 0.9994,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 31.953801732435032,
+     "SE": 25.18221447253705
+    },
+    "baixa": {
+     "NE": 37.901307966706305,
+     "SE": 28.852090934605666
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 33.09603802908316,
+   "standardized_se_pct": 25.887025183795267,
+   "ratio": 1.2784797710090143,
+   "ratio_ci_lo": 1.108539951043978,
+   "ratio_ci_hi": 1.4556446689407143
+  }
+ },
+ "caveat": "A escolaridade é variável CONSTRUÍDA (protocolo em corpus/schooling.py) e tem erro de medição, que atenua a correção na direção do nulo: ela sub-corrige, e a lacuna ajustada sai mais parecida com a bruta do que deveria. A lacuna nas chaves de busca com a escolaridade controlada (`gaps.CHAVES`) é desfecho primário do pré-registro (docs/preregistro_familias_asr.md, §4, item 3); as demais lacunas deste arquivo não estão entre os primários."
+}

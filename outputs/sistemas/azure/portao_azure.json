@@ -1,0 +1,51 @@
+{
+ "system": "azure",
+ "preregistro": "docs/preregistro_familias_asr.md §8",
+ "aprovado": true,
+ "checagens": {
+  "registros": {
+   "ok": true,
+   "valor": 1602,
+   "regra": "== 1602"
+  },
+  "registros_fora_do_recorte": {
+   "ok": true,
+   "valor": 0,
+   "regra": "== 0"
+  },
+  "vazios": {
+   "ok": true,
+   "valor": 0,
+   "regra": "<= 1%"
+  },
+  "tokens_proibidos": {
+   "ok": true,
+   "valor": {
+    "<pad>": 0,
+    "<s>": 0,
+    "</s>": 0
+   },
+   "regra": "todos == 0"
+  },
+  "unk_reportado": {
+   "ok": true,
+   "valor": 0,
+   "regra": "contado, não reprova"
+  },
+  "razao_palavras_hip_ref": {
+   "ok": true,
+   "valor": 1.0011,
+   "regra": "em [0.75; 1.1]"
+  },
+  "wer_agregado": {
+   "ok": true,
+   "valor": 0.1274,
+   "regra": "descritivo (G2 só no bp400)"
+  },
+  "wer_split_test_descritivo": {
+   "ok": true,
+   "valor": 0.1507,
+   "regra": "descritivo"
+  }
+ }
+}

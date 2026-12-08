@@ -1,0 +1,112 @@
+# --- Python e ferramentas -----------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Credenciais: copie .env.example para .env. O .env nunca vai para o git.
+.env
+.envrc
+
+# --- outputs/: lista de permissão --------------------------------------------
+# O pipeline grava em outputs/ material com TEXTO DO CORPUS: áudio das janelas,
+# transcrições de referência e dos sistemas (outputs/asr/), pares de palavras,
+# itens, amostras de revisão, caches de chamada. Nada disso pode ser publicado
+# (o corpus é distribuído mediante aceite de termos).
+#
+# Por isso TUDO em outputs/ é ignorado por padrão, e só os agregados sem texto,
+# listados um a um abaixo, são versionados. Um arquivo novo que algum script
+# venha a gravar fica fora do git sem ninguém precisar lembrar disso.
+#
+# Atenção a três arquivos versionados que um script REESCREVE:
+#   - determinismo_*.json (scripts/21): o campo `exemplos` recebe trechos das
+#     transcrições quando duas execuções divergem. Nas execuções deste trabalho
+#     ele está vazio; confira antes de commitar um resultado seu.
+#   - insertion_labels_v1.json e escolaridade_codificada_*_v1.csv não são
+#     gravados por script nenhum (ver README).
+/outputs/**
+!/outputs/**/
+!/outputs/.gitkeep
+
+# Auditoria do corpus (scripts/run_corpus_audit.py, scripts/eligible_gender.py)
+!/outputs/corpus_audit_report.md
+!/outputs/age_distribution_by_region.csv
+!/outputs/audio_quality_by_region.csv
+!/outputs/data_quality_report.csv
+!/outputs/education_by_region.csv
+!/outputs/gender_by_region.csv
+!/outputs/gender_eligible_by_region.csv
+!/outputs/falantes_abaixo_da_meta_v1.csv
+!/outputs/falantes_abaixo_da_meta_v1.json
+!/outputs/racial_category_by_region.csv
+!/outputs/segments_per_speaker_by_region.csv
+!/outputs/speaker_counts_by_region_age.csv
+!/outputs/speaker_counts_by_state.csv
+
+# Janelamento (scripts/01) e varredura da tolerância de pausa
+!/outputs/windows_report.md
+!/outputs/gap_tolerance_sweep.csv
+
+# Escolaridade: variável codificada, sem as frases que a justificam (scripts/15)
+!/outputs/schooling_gate.json
+!/outputs/escolaridade_codificada_validacao_v1.csv
+!/outputs/escolaridade_codificada_aplicacao_v1.csv
+
+# Revisão cega das inserções: só identificador e categoria de cada rótulo
+!/outputs/insertion_labels_v1.json
+
+# Por sistema: large_v3 na raiz de outputs/, os demais em outputs/sistemas/<chave>/
+!/outputs/wer_regional_v1.json
+!/outputs/wer_por_estado_v1.csv
+!/outputs/wer_por_falante_v1.csv
+!/outputs/error_pairs_v1.json
+!/outputs/substituicao_categoria_ic_v1.json
+!/outputs/retrieval_keys_v1.json
+!/outputs/retrieval_keys_v1.csv
+!/outputs/retrieval_keys_por_janela_v1.csv
+!/outputs/retrieval_keys_por_janela_v1.meta.json
+!/outputs/education_control.json
+!/outputs/education_control_por_falante.csv
+!/outputs/busca_v1.json
+!/outputs/busca_portao_v1.json
+!/outputs/busca_por_falante_v1.csv
+!/outputs/determinismo_large_v3.json
+!/outputs/sistemas/*/wer_regional_v1.json
+!/outputs/sistemas/*/wer_por_estado_v1.csv
+!/outputs/sistemas/*/wer_por_falante_v1.csv
+!/outputs/sistemas/*/error_pairs_v1.json
+!/outputs/sistemas/*/retrieval_keys_v1.json
+!/outputs/sistemas/*/retrieval_keys_v1.csv
+!/outputs/sistemas/*/retrieval_keys_por_janela_v1.csv
+!/outputs/sistemas/*/retrieval_keys_por_janela_v1.meta.json
+!/outputs/sistemas/*/education_control.json
+!/outputs/sistemas/*/education_control_por_falante.csv
+!/outputs/sistemas/*/busca_v1.json
+!/outputs/sistemas/*/busca_portao_v1.json
+!/outputs/sistemas/*/busca_por_falante_v1.csv
+!/outputs/sistemas/*/determinismo_*.json
+!/outputs/sistemas/*/portao_*.json
+
+# Modelo do Azure fixado pela regra do pré-registro (scripts/20 models)
+!/outputs/sistemas/azure/modelo_fixado.json
+!/outputs/sistemas/azure/modelos_base_ptbr.json
+
+# Só large_v3 (scripts/10 e 12) e comparação entre sistemas (scripts/22, 24, 25, 27)
+!/outputs/leave_one_out_v1.json
+!/outputs/leave_one_out_v1.csv
+!/outputs/content_divergence_v1.json
+!/outputs/content_divergence_v1.csv
+!/outputs/cross_system_v1.json
+!/outputs/cross_system_v1.csv
+!/outputs/busca_consultas_v1.meta.json
+!/outputs/busca_cross_system_v1.json
+!/outputs/busca_cross_system_v1.csv
+!/outputs/figuras/familias_asr_razao.pdf
+!/outputs/figuras/familias_asr_razao.png

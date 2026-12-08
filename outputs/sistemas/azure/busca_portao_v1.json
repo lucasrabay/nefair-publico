@@ -1,0 +1,66 @@
+{
+ "preregistro": "docs/preregistro_busca.md (§8)",
+ "model_key": "azure",
+ "sem_quebra_por_regiao": true,
+ "aprovado": true,
+ "checagens": {
+  "g1_documentos_no_indice": {
+   "regra": "= 1602",
+   "valor": 1602,
+   "ok": true
+  },
+  "g1_chaves_iguais_as_do_scripts_11": {
+   "regra": "09718a5631100faf2de5f3bfde6b7d31efdea7e408acad7f9127d59fdff8c3c1",
+   "valor": "09718a5631100faf2de5f3bfde6b7d31efdea7e408acad7f9127d59fdff8c3c1",
+   "ok": true
+  },
+  "g1_consultas_iguais_as_congeladas": {
+   "regra": "7ff4cfdd9c9909a64bda343f2d2d18653cfd6f851cb211f637e6b0080f639f81",
+   "valor": "7ff4cfdd9c9909a64bda343f2d2d18653cfd6f851cb211f637e6b0080f639f81",
+   "ok": true
+  },
+  "g1_p1_no_indice_da_referencia": {
+   "regra": "= 0 falhas",
+   "valor": 0,
+   "ok": true
+  },
+  "g1_s2_origem_em_primeiro_na_referencia": {
+   "regra": "todas na posição 1",
+   "valor": [
+    "1"
+   ],
+   "ok": true
+  },
+  "g1_soma_por_falante": {
+   "regra": "= 22008 pares",
+   "valor": 22008,
+   "ok": true
+  },
+  "g2_ancora": {
+   "regra": "taxa agregada de P1 entre 0.5x e 2.0x a taxa agregada de chaves erradas do mesmo sistema",
+   "taxa_p1": 0.11277717193747729,
+   "taxa_de_chaves_erradas": 0.09820112751175467,
+   "valor": 1.1484305200465021,
+   "ok": true
+  }
+ },
+ "taxa_agregada_de_falha": {
+  "P1": 0.11277717193747729,
+  "S1_top1": 0.20405384964453185,
+  "S1_top10": 0.18348207532899713,
+  "S2_top1": 0.13615919313070737,
+  "S2_top10": 0.017991004497751123,
+  "S3": 0.11083329544937946,
+  "S4": 0.10271013354281225
+ },
+ "piso_de_falha_agregada": 0.01,
+ "no_piso": {
+  "P1": false,
+  "S1_top1": false,
+  "S1_top10": false,
+  "S2_top1": false,
+  "S2_top10": false,
+  "S3": false,
+  "S4": false
+ }
+}

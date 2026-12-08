@@ -1,0 +1,213 @@
+# Itens do instrumento de compreensao - geracao, filtro textual e revisao
+# (scripts 03-05; 13-14 para o desenho de confusao).
+
+seed: 20260918
+
+# "dez itens por falante" com dez janelas por falante -> um item por janela.
+n_items_per_window: 1
+
+# Uma correta + tres incorretas.
+n_alternatives: 4
+
+# Gerador dos itens fora do conjunto avaliado. NAO pode ser nenhum dos modelos
+# avaliados: se fosse, o experimento mediria em parte a afinidade de cada modelo
+# com o estilo de quem escreveu as perguntas, e o gerador partiria na frente. A carga do config
+# valida isso por `model_id` e falha se houver colisao com models.yaml.
+generator:
+  provider: anthropic
+  model_id: claude-opus-5-5
+  # ATENCAO: a Anthropic nao expoe snapshot datado para este modelo -- o id acima
+  # ja e completo e nao aceita sufixo de data. Entao este campo registra QUANDO
+  # rodamos, nao QUAL snapshot respondeu. E uma limitacao de reprodutibilidade a
+  # declarar no texto: um terceiro que re-rode em outra data pode receber outros
+  # pesos sob o mesmo id.
+  version: 2026-10-16
+  role: text_qa
+  family: generator
+  # `temperature` SAIU: os modelos atuais da Anthropic removeram o controle de
+  # amostragem e a API responde `400 -- temperature is deprecated for this
+  # model` (verificado contra o Opus 5.5). O substituto e `effort`,
+  # que o adaptador traduz para `output_config.effort`.
+  #
+  # `effort: medium` e o padrao do Opus 5.5, declarado aqui de proposito: o valor
+  # precisa ser reportavel na Metodologia e precisa entrar no `fingerprint()`, e
+  # um default implicito nao e nem uma coisa nem outra. Gerar item de multipla
+  # escolha a partir de uma transcricao nao e tarefa de raciocinio profundo; se o
+  # piloto mostrar taxa de rejeicao alta na revisao humana, subir para `high` e a
+  # primeira coisa a tentar.
+  #
+  # `max_output_tokens` subiu de 1.024 para 8.000: no Opus 5.5 o raciocinio NAO
+  # pode ser desligado e consome o mesmo teto. Com teto apertado a resposta volta
+  # com `stop_reason="max_tokens"` e NENHUM bloco de texto -- item perdido sem
+  # erro aparente. Medido: com teto de 16 foi exatamente o que aconteceu.
+  params: { effort: medium, max_output_tokens: 8000 }
+
+# Distratores ancorados em outros trechos da mesma entrevista. O desenho diz que
+# o LLM "propoe" as incorretas, mas que elas sao "extraidas de outros trechos".
+# Resolvemos exigindo as duas coisas: o prompt recebe outros trechos da mesma
+# entrevista e cada distrator precisa declarar de qual janela saiu. Distrator sem
+# proveniencia = item malformado, descartado e contado.
+distractors:
+  source: other_windows_same_interview
+  require_provenance: true
+  n_context_windows: 3
+  # Desde o `mcq-v3` o distrator e REESCRITO no enquadramento da pergunta, nao
+  # copiado do trecho de origem -- entao nem a semelhanca textual resta para
+  # sustentar a proveniencia. `source_quote` e a evidencia dura que sobra: o
+  # gerador devolve o trecho literal da janela declarada, e o validador confere
+  # que ele ocorre mesmo la (comparacao sem acento, sem caixa e sem pontuacao,
+  # porque transcricao de fala espontanea nao sobrevive a `in` literal).
+  require_source_quote: true
+  # Citacao de duas palavras ocorre em qualquer transcricao e nao prova nada. O
+  # minimo e o que separa a checagem de um teatro de checagem.
+  min_quote_words: 4
+
+# Controle textual: item respondivel sem audio e sem transcricao e um item
+# ruim. Temperatura > 0 e ordem embaralhada sao o que dao sentido a "maioria de
+# tres execucoes" (com temperatura 0 e ordem fixa, as tres respostas seriam
+# identicas e o criterio de maioria seria vazio).
+#
+# Linha de base de acaso: um item que de fato exige audio, respondido ao acaso
+# (p = 0,25), passa no criterio 2-de-3 com probabilidade ~0,156. Esse numero e
+# CALCULADO em codigo e reportado junto a taxa de descarte.
+text_filter:
+  models: [openai_text, google_text, qwen_text]
+  temperature: 0.7
+  n_runs: 3
+  discard_if_correct_at_least: 2
+  shuffle_alternatives: true
+  # Se QUALQUER modelo passar no criterio, o item cai.
+  any_model_discards: true
+  seed: 20260918
+  # Cache append-only das respostas, no mesmo espirito do cache da geracao. A
+  # chave inclui o `run_index` ALEM do prompt: duas execucoes do mesmo item
+  # podem sortear a MESMA permutacao (com 4 alternativas isso acontece em ~12%
+  # dos trios), e sem o indice no hash as duas amostras independentes a
+  # temperatura 0,7 virariam uma so -- a "maioria de tres" ficaria vazia.
+  # Resposta com erro NAO entra. Rodar com `--no-resume` ignora o arquivo.
+  cache_path: outputs/items_filter_cache.jsonl
+  # Numero de TENTATIVAS por chamada (nao de repeticoes extras), mesma semantica
+  # de `eval.max_retries`. O backoff respeita o `Retry-After` de 429 e 503.
+  max_retries: 6
+
+# MECANISMO mcq-v4 - o distrator e O QUE O ASR ESCREVEU DE FATO.
+#
+# Se a referencia diz `inseguro` e o ASR escreveu `seguro`, as
+# duas viram alternativas da MESMA pergunta. Isso mata o nao-sequitur por
+# construcao: as duas opcoes sao respostas plausiveis a mesma pergunta porque foi
+# o proprio ASR que as confundiu OUVINDO o audio. O bloco `distractors` acima
+# continua valendo para os scripts 03-05 (mecanismo v1/v3); este vale para o
+# script 13. Ver `src/nefair/items/confusion.py`.
+confusion:
+  # Cota POR REGIAO, nao total: a comparacao NE x SE precisa das duas colunas com
+  # o mesmo n. Se uma regiao tiver menos pares elegiveis que a cota, o codigo
+  # leva o que existe e o relatorio diz o tamanho real -- nunca compensa com a
+  # outra regiao.
+  n_items_per_region: 40
+  regions: [NE, SE]
+  # DUAS, por construcao: as alternativas sao as duas palavras do par. O loader
+  # recusa qualquer outro valor.
+  #
+  # CONSEQUENCIA PARA O CONTROLE TEXTUAL SOBRE ESTES ITENS: com duas
+  # alternativas o acaso sobe de 25% para 50%, e o critério `2-de-3` do
+  # `text_filter` acima passa a derrubar METADE dos itens validos por azar
+  # (chance_pass_probability(n_runs=3, k=2, n=2) = 0,500 contra 0,156 com
+  # quatro). O criterio equivalente aqui e `3-de-3`, que da 0,125.
+  n_alternatives: 2
+  # Palavra de 3 letras ou menos e quase sempre gramatical em PT-BR; como
+  # alternativa de uma palavra so, nao responde pergunta de conteudo nenhuma.
+  min_word_letters: 4
+  # Radical comum a partir do qual duas palavras passam a ser candidatas a flexao
+  # da mesma (`treinado`/`treinada`, `andava`/`andando`). Baixo de proposito: par
+  # que nao muda o sentido produz item sem resposta unica, defeito pior do que
+  # perder um par bom -- e o pool elegivel e ~10x a cota.
+  min_stem_letters: 2
+  # Piso de semelhanca sonora entre as duas palavras (1 - distancia de edicao
+  # sobre a forma falada / comprimento da maior). Abaixo dele o par nao e
+  # confusao acustica e sim artefato de alinhamento: duas palavras sem som em
+  # comum dao perto de 0,00, e um distrator desses e exatamente o nao-sequitur
+  # do mecanismo v1.
+  #
+  # 0,40 e um valor MEDIDO, nao redondo: e onde cabe a familia de confusao de
+  # numero (do tipo `seis` -> `sessenta`), que e o melhor material do inventario
+  # de pares. Numero trocado e a falha semantica descrita por Jung et al. (2026)
+  # -- muda a resposta por completo e o WER quase nao registra. Com 0,50 toda
+  # essa familia saia, e saiam tambem 4 itens do NE, que ja esta no limite da
+  # cota. Logo abaixo de 0,40 ficam pares sem relacao de sentido que so dividem
+  # alguns sons, que sao os artefatos que o piso precisa barrar.
+  min_phonetic_similarity: 0.4
+  # Ocorrencias da palavra no corpus FORA da propria janela, para ela contar como
+  # palavra do portugues falado. Serve ao lado errado do par: `bicicleta` ->
+  # `bicicreta` tem um nao-palavra como distrator, e quem sabe portugues elimina
+  # sem ouvir. Limitacao: o lexico do corpus tem falso negativo, e uma palavra
+  # real mas rara cai aqui como se fosse nao-palavra.
+  min_lexicon_count: 2
+  # O MESMO piso, mais alto, quando uma palavra e prefixo estrito da outra. Em
+  # fala espontanea o falante interrompe a palavra pelo fim e o CORAA transcreve
+  # o fragmento sem marca-lo (nao ha hifen nem reticencia na `normalized_text`),
+  # entao um par como `cinquen` -> `cinquenta` entraria como se fosse confusao
+  # de palavra -- com um fragmento como resposta correta. O que separa o
+  # fragmento da palavra corrente e a frequencia: fragmentos ficam na casa da
+  # dezena de ocorrencias, e palavras correntes que sao prefixo de outra (`nove`
+  # de `noventa`, `tres` de `trezentos`) ficam na casa das centenas ou milhares.
+  # 50 fica no meio dessa separacao com folga.
+  min_lexicon_count_if_prefix: 50
+  # Palavras de contexto de cada lado da citacao que vai a planilha de revisao. A
+  # correta cita a REFERENCIA humana, o distrator cita a HIPOTESE do ASR -- e e
+  # esse par de citacoes que o revisor usa para julgar o item.
+  quote_context_words: 4
+  # Limite pedido ao gerador. Nao e critério de descarte: pergunta comprida e
+  # item pior, nao item invalido, e derruba-la depois da chamada paga trocaria
+  # amostra por estilo.
+  max_question_words: 25
+  # Semente propria. Separada de `seed` acima porque a selecao de pares e outro
+  # sorteio: reusar a semente da geracao faria parecer que as duas amostras sao
+  # independentes quando nao sao.
+  seed: 20261104
+  items_path: outputs/confusion_items_v4.jsonl
+  # Cache append-only das perguntas. A chave e o hash do prompt inteiro mais o
+  # fingerprint do gerador, entao uma segunda execucao nao cobra de novo. Arquivo
+  # SEPARADO do cache da v1/v3 para que as duas execucoes nao se leiam.
+  generation_cache_path: outputs/confusion_generation_cache.jsonl
+
+  # CRITERIO DO CONTROLE TEXTUAL SOBRE ESTES ITENS, nao o de `text_filter`.
+  #
+  # O `text_filter.discard_if_correct_at_least: 2` foi escolhido para QUATRO
+  # alternativas, onde `2-de-3` ao acaso da 0,156. Herda-lo aqui seria herdar o
+  # numero e perder o significado: com duas alternativas o mesmo `2-de-3` da
+  # 0,500, e o portao passaria a derrubar METADE dos itens VALIDOS por azar --
+  # uma taxa de descarte de 50% nao distinguiria "o mecanismo falhou" de "o
+  # criterio esta errado". Medido com `chance_pass_probability` do proprio repo:
+  # (n_runs=3, k=2, n=2) = 0,500 e (n_runs=3, k=3, n=2) = 0,125.
+  #
+  # `3` e o valor que recupera a comparabilidade: 0,125 contra os 0,156 da v1,
+  # entao a taxa nova e a taxa velha se leem na MESMA escala. O preco e que o
+  # portao fica mais permissivo em poder estatistico -- um item que vaza para um
+  # modelo em 2 de 3 execucoes sobrevive. Por isso o script 14 reporta a taxa sob
+  # os DOIS criterios: as mesmas respostas decidem as duas, de graca.
+  text_filter_discard_if_correct_at_least: 3
+  # Cache append-only das respostas do portao, SEPARADO de
+  # `text_filter.cache_path` pelo mesmo motivo do cache da geracao: os 120 itens
+  # do piloto v1/v3 ja estao naquele arquivo, e um unico arquivo faria as duas
+  # execucoes se lerem. A chave carrega o prompt e o fingerprint do modelo, entao
+  # nenhuma resposta velha seria reaproveitada de todo modo -- a separacao e para
+  # que a TRILHA de cada mecanismo seja auditavel sozinha.
+  text_filter_cache_path: outputs/confusion_filter_cache_v4.jsonl
+
+# Piloto antes de escalar: 12 falantes, 6 por regiao, dentro de 20-69 anos.
+pilot:
+  n_speakers_per_region: 6
+  regions: [NE, SE]
+  age_range: [20, 69]
+  seed: 20260918
+
+# Cache append-only das respostas do gerador. A chave e o hash do prompt inteiro
+# mais o fingerprint do gerador, entao qualquer mudanca de janela, de contexto, de
+# numero de alternativas ou de PROMPT_VERSION gera chave nova -- nunca se reusa a
+# resposta dada a outro prompt. Resposta com erro NAO entra: falha de provedor
+# tem de ser retentada. Rodar com `--no-resume` ignora o arquivo.
+generation_cache_path: outputs/items_generation_cache.jsonl
+
+# Vocabulario fechado de decisao da revisao humana. Valor fora desta lista faz o
+# importador da planilha FALHAR, em vez de aceitar uma decisao ambigua.
+review_decisions: [accepted, rejected]

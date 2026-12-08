@@ -1,0 +1,9 @@
+{
+ "model_key": "bp400_xlsr",
+ "normalizer_version": "v1",
+ "mass_quantile": 0.25,
+ "freq_cutoff": 52,
+ "guard": true,
+ "n_key_types": 11431,
+ "key_set_sha256": "09718a5631100faf2de5f3bfde6b7d31efdea7e408acad7f9127d59fdff8c3c1"
+}

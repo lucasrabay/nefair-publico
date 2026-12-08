@@ -1,0 +1,33 @@
+{
+ "system": "large_v3",
+ "protocolo": "200 primeiras janelas em ordem de window_id, 3 execuções",
+ "arquivos": {
+  "outputs/asr/transcricoes_informante_largev3.jsonl": "ab5555aeb0a916ec752caa631daf50de67d48662eaca6f6eb856972132a8bb5d",
+  "outputs/asr/transcricoes_informante_largev3_det1.jsonl": "a294b4389736c66dd4af6ebb0b6e5c58679911e4a3e9862e822550ec9f506cae",
+  "outputs/asr/transcricoes_informante_largev3_det2.jsonl": "a294b4389736c66dd4af6ebb0b6e5c58679911e4a3e9862e822550ec9f506cae"
+ },
+ "det1_det2_bytes_identicos": true,
+ "janelas_identicas_nas_tres": 200,
+ "transcricoes_identicas": 600,
+ "transcricoes_comparadas": 600,
+ "comparacoes": {
+  "principal_x_det1": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  },
+  "principal_x_det2": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  },
+  "det1_x_det2": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  }
+ }
+}

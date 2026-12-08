@@ -1,0 +1,132 @@
+{
+ "preregistro": "docs/preregistro_busca.md",
+ "versao": "v1",
+ "normalizer_version": "v1",
+ "fonte": "só a referência (`reference_text` de outputs/windows.parquet); nenhum ASR lido",
+ "janelas_sha256": "d550c4b43baf95e022947ee94a2b2d48ef1ad0a5fa6b17097e6c23d2df8deae0",
+ "key_set_sha256": "09718a5631100faf2de5f3bfde6b7d31efdea7e408acad7f9127d59fdff8c3c1",
+ "n_key_types": 11431,
+ "consultas_sha256": "7ff4cfdd9c9909a64bda343f2d2d18653cfd6f851cb211f637e6b0080f639f81",
+ "parametros": {
+  "k1": 1.2,
+  "b": 0.75,
+  "df_max": 10,
+  "top_k": 10,
+  "dois_termos": [
+   2,
+   5
+  ]
+ },
+ "conjuntos": {
+  "P1": {
+   "unidade": "par (termo, janela relevante)",
+   "n": 22008,
+   "n_termos": 10725,
+   "por_regiao": {
+    "NE": 3786,
+    "SE": 18222
+   },
+   "df_igual_a_1": {
+    "NE": 1032,
+    "SE": 5579
+   },
+   "janelas_sem_termo": {
+    "NE": 0,
+    "SE": 0
+   },
+   "janelas_com_menos_de_3_termos": {
+    "NE": 2,
+    "SE": 3
+   },
+   "falhas_no_indice_da_referencia": 0,
+   "janela_em_primeiro_no_indice_da_referencia": {
+    "NE": 1786,
+    "SE": 8939
+   }
+  },
+  "S2": {
+   "unidade": "consulta de 2 termos com a janela de origem",
+   "n": 7337,
+   "candidatas": {
+    "NE": 1372,
+    "SE": 6034
+   },
+   "por_regiao": {
+    "NE": 1356,
+    "SE": 5981
+   },
+   "janelas_sem_candidata": {
+    "NE": 0,
+    "SE": 0
+   },
+   "trilha": {
+    "entradas": 7406,
+    "retidas": 7337,
+    "descartadas": {
+     "janela de origem não é a 1ª no índice da referência": 69
+    }
+   }
+  },
+  "S3": {
+   "unidade": "par (termo, falante relevante)",
+   "n": 21997,
+   "n_termos": 10805,
+   "por_regiao": {
+    "NE": 3782,
+    "SE": 18215
+   }
+  },
+  "S4": {
+   "unidade": "par (termo sem acento e sem s final, janela relevante)",
+   "n": 20368,
+   "n_termos": 9692,
+   "por_regiao": {
+    "NE": 3488,
+    "SE": 16880
+   }
+  }
+ },
+ "referencia": {
+  "janelas": {
+   "NE": 307,
+   "SE": 1295
+  },
+  "falantes": {
+   "NE": 33,
+   "SE": 132
+  },
+  "pares_janela_termo_chave": {
+   "NE": 6328,
+   "SE": 29490
+  },
+  "pares_com_tf_1": {
+   "NE": 5332,
+   "SE": 25354
+  },
+  "palavras_por_janela_media": {
+   "NE": 110.62540716612378,
+   "SE": 112.46254826254827
+  },
+  "palavras_por_falante": {
+   "NE": {
+    "media": 1029.1515151515152,
+    "minimo": 111
+   },
+   "SE": {
+    "media": 1103.3257575757575,
+    "minimo": 91
+   }
+  },
+  "janelas_consecutivas": {
+   "pares": 1437,
+   "sobrepostas": 0,
+   "encostadas_ate_2s": 33,
+   "intervalo_mediano_s": 440.10986328125
+  },
+  "audio_por_falante_s": {
+   "mediana": 377.457998,
+   "minimo": 33.13,
+   "maximo": 506.105999
+  }
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "normalizer_version": "v1",
+ "model_key": "large_v3",
+ "n_windows": 1602,
+ "bootstrap": {
+  "n_resamples": 5000,
+  "seed": 20261026,
+  "stratify_by": "region",
+  "ci_level": 0.95,
+  "ci_type": "percentile",
+  "aggregation": "pooled",
+  "stratum_sizes": {
+   "NE": 33,
+   "SE": 132
+  }
+ },
+ "by_region": {
+  "NE": {
+   "n_windows": 307,
+   "n_speakers": 33,
+   "n_reference_words": 33962,
+   "wer_pooled": 0.11907425946646252,
+   "wer_macro": 0.12096667332909954
+  },
+  "SE": {
+   "n_windows": 1295,
+   "n_speakers": 132,
+   "n_reference_words": 145639,
+   "wer_pooled": 0.10384581053151971,
+   "wer_macro": 0.10496919203720234
+  }
+ },
+ "gaps": {
+  "WER": {
+   "field": "WER",
+   "ne_pct": 11.907425946646253,
+   "se_pct": 10.38458105315197,
+   "gap_pp": 1.5228448934942809,
+   "ci_lo_pp": 0.09781217610241093,
+   "ci_hi_pp": 2.957071057054363,
+   "crosses_zero": false,
+   "frac_positive": 0.9828,
+   "n_resamples": 5000
+  },
+  "S": {
+   "field": "S",
+   "ne_pct": 4.1811436311171315,
+   "se_pct": 2.8529446096169293,
+   "gap_pp": 1.3281990215002017,
+   "ci_lo_pp": 0.6145017424234186,
+   "ci_hi_pp": 2.0627629076397427,
+   "crosses_zero": false,
+   "frac_positive": 1.0,
+   "n_resamples": 5000
+  },
+  "I": {
+   "field": "I",
+   "ne_pct": 1.5723455626877099,
+   "se_pct": 1.1212655950672552,
+   "gap_pp": 0.45107996762045466,
+   "ci_lo_pp": 0.10262167041329161,
+   "ci_hi_pp": 0.819899153960415,
+   "crosses_zero": false,
+   "frac_positive": 0.9948,
+   "n_resamples": 5000
+  },
+  "D": {
+   "field": "D",
+   "ne_pct": 6.153936752841411,
+   "se_pct": 6.410370848467786,
+   "gap_pp": -0.2564340956263754,
+   "ci_lo_pp": -1.2857276347549471,
+   "ci_hi_pp": 0.8236453221512554,
+   "crosses_zero": true,
+   "frac_positive": 0.316,
+   "n_resamples": 5000
+  },
+  "MER": {
+   "field": "MER",
+   "ne_pct": 11.723098330241188,
+   "se_pct": 10.269433429300886,
+   "gap_pp": 1.4536649009403018,
+   "ci_lo_pp": 0.06547700343434631,
+   "ci_hi_pp": 2.844553659758309,
+   "crosses_zero": false,
+   "frac_positive": 0.9794,
+   "n_resamples": 5000
+  }
+ },
+ "ccdf": [
+  {
+   "threshold": 0.1,
+   "NE": 0.5570032573289903,
+   "SE": 0.46563706563706564,
+   "ratio": 1.1962176090232874
+  },
+  {
+   "threshold": 0.15,
+   "NE": 0.30618892508143325,
+   "SE": 0.19613899613899613,
+   "ratio": 1.5610813306317168
+  },
+  {
+   "threshold": 0.2,
+   "NE": 0.10423452768729642,
+   "SE": 0.06023166023166023,
+   "ratio": 1.7305604276288316
+  },
+  {
+   "threshold": 0.3,
+   "NE": 0.013029315960912053,
+   "SE": 0.004633204633204633,
+   "ratio": 2.8121606948968516
+  },
+  {
+   "threshold": 0.5,
+   "NE": 0.0,
+   "SE": 0.0,
+   "ratio": Infinity
+  }
+ ],
+ "age_bands": [
+  {
+   "band": "0-40",
+   "NE_n": 11,
+   "NE_wer": 0.11580381471389646,
+   "SE_n": 30,
+   "SE_wer": 0.10430578637256382,
+   "gap_pp": 1.1498028341332636
+  },
+  {
+   "band": "40-60",
+   "NE_n": 16,
+   "NE_wer": 0.11905582356995176,
+   "SE_n": 74,
+   "SE_wer": 0.10347329606280481,
+   "gap_pp": 1.5582527507146948
+  },
+  {
+   "band": "60-+",
+   "NE_n": 6,
+   "NE_wer": 0.1256317689530686,
+   "SE_n": 28,
+   "SE_wer": 0.10441104165203344,
+   "gap_pp": 2.1220727301035165
+  }
+ ],
+ "ne_concentration_asymmetric": [
+  {
+   "k": 0,
+   "n_ne_restantes": 33,
+   "gap_pp": 1.5228448934942809,
+   "share": 1.0
+  },
+  {
+   "k": 1,
+   "n_ne_restantes": 32,
+   "gap_pp": 1.2760028884538686,
+   "share": 0.8379073232638847
+  },
+  {
+   "k": 2,
+   "n_ne_restantes": 31,
+   "gap_pp": 1.0379616987139935,
+   "share": 0.681593840021562
+  },
+  {
+   "k": 3,
+   "n_ne_restantes": 30,
+   "gap_pp": 0.9721868806797442,
+   "share": 0.6384017734393088
+  },
+  {
+   "k": 5,
+   "n_ne_restantes": 28,
+   "gap_pp": 0.6362572376322693,
+   "share": 0.41780830099664956
+  }
+ ],
+ "symmetric_trim": [
+  {
+   "trim_fraction": 0.0,
+   "n_ne": 33,
+   "n_se": 132,
+   "gap_pp": 1.5228448934942809
+  },
+  {
+   "trim_fraction": 0.05,
+   "n_ne": 31,
+   "n_se": 125,
+   "gap_pp": 1.5271898920873674
+  },
+  {
+   "trim_fraction": 0.1,
+   "n_ne": 30,
+   "n_se": 119,
+   "gap_pp": 1.715154631955522
+  },
+  {
+   "trim_fraction": 0.15,
+   "n_ne": 28,
+   "n_se": 112,
+   "gap_pp": 1.7392504488972407
+  }
+ ],
+ "exclusion_ledger": [
+  "- Entradas (janela × modelo): 1602",
+  "  - subtotal descartado: 0",
+  "- **Retidas: 1602**"
+ ]
+}

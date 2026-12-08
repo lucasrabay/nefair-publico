@@ -1,0 +1,46 @@
+{
+ "aprovado": true,
+ "n": 46,
+ "n_indeterminado": 4,
+ "acerto_exato": 0.7857142857142857,
+ "acerto_binario": 0.9761904761904762,
+ "acerto_binario_por_regiao": {
+  "NE": 1.0,
+  "SE": 0.9696969696969697
+ },
+ "lacuna_regional": 0.030303030303030276,
+ "matriz": {
+  "college": {
+   "phd": 3,
+   "college": 21,
+   "master": 1
+  },
+  "none": {
+   "none": 1,
+   "elementary": 2
+  },
+  "phd": {
+   "phd": 1
+  },
+  "elementary": {
+   "indeterminado": 4,
+   "elementary": 5
+  },
+  "master": {
+   "college": 1,
+   "master": 3
+  },
+  "high": {
+   "high": 2,
+   "elementary": 1,
+   "master": 1
+  }
+ },
+ "criterios": {
+  "binary_agreement_min": 0.85,
+  "indeterminate_max": 0.25,
+  "max_regional_agreement_gap": 0.15
+ },
+ "modelo": "3fdafe467101fcddbe0bd2206b1382207cc48091a672ddb5ae9bc584fd6fae3b",
+ "fake": false
+}

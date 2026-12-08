@@ -1,0 +1,71 @@
+# Janelamento - janelas de fala continua (SO metadados; nenhum audio e baixado).
+#
+# A revisao (SHA) do dataset e o mapa de regiao vem do config da auditoria do
+# corpus: uma unica fonte de verdade para todo o pipeline.
+base_config: corpus_audit.yaml
+
+windows:
+  # Semente da amostragem estratificada por posicao. Determinismo total: a
+  # semente efetiva de cada falante deriva de (seed, speaker_code), nunca de um
+  # RNG global compartilhado entre falantes.
+  seed: 20260918
+
+  # "janela de trinta a sessenta segundos de fala continua".
+  min_duration_s: 30.0
+  max_duration_s: 60.0
+
+  # "entre oito e quinze segmentos consecutivos". As DUAS condicoes valem ao
+  # mesmo tempo: duracao somada na faixa E contagem de segmentos na faixa.
+  min_segments: 8
+  max_segments: 15
+
+  # Lacuna maxima tolerada entre end_time[i] e start_time[i+1] para que dois
+  # segmentos ainda contem como contiguos. Acima disso a janela fecha.
+  #
+  # FIXADO EM 2.0 s COM EVIDENCIA. O desenho diz "fala continua" sem
+  # quantificar, entao este valor e uma decisao metodologica nossa.
+  #
+  # Distribuicao real das pausas entre segmentos consecutivos do informante
+  # (168.831 lacunas medidas): p50 = 0,10 s | p75 = 1,02 s | p90 = 2,62 s.
+  # O valor anterior (0,5 s) cobria so 59,6% das pausas e picava a fala em
+  # corridas de ~2,5 segmentos, abaixo do minimo de 8 para fechar janela:
+  # produzia 329 janelas contra as 1.602 obtidas a 2,0 s.
+  #
+  # Varredura (janelas | NE | SE | falantes com as 10):
+  #   0,5 s ->   329 |  62 |  267 |  12
+  #   1,0 s -> 1.398 | 262 | 1136 | 119
+  #   2,0 s -> 1.602 | 307 | 1295 | 157   <- joelho da curva
+  #   3,0 s -> 1.609 | 312 | 1297 | 158
+  #  10,0 s -> 1.626 | 321 | 1305 | 160
+  #
+  # A curva satura em ~2 s: de 2 s a 10 s ganham-se 24 janelas (1,5%) ao custo
+  # de "fala continua" passar a admitir pausa de dez segundos. A 2,0 s cobrimos
+  # 87,4% das pausas observadas e 97% do teto teorico de janelas.
+  # Dados completos em outputs/gap_tolerance_sweep.csv.
+  gap_tolerance_s: 2.0
+
+  # Turno do entrevistador no meio da janela.
+  #   close_window : um turno P/* entre dois segmentos R FECHA a janela.
+  #   ignore       : segmentos R separados por turno de entrevistador podem
+  #                  entrar na mesma janela.
+  # A deteccao so e possivel ANTES do filtro de informante; depois de filtrar,
+  # o turno do entrevistador ja nao esta no frame e a fala pareceria continua.
+  interviewer_turn: close_window
+
+  # "dez itens por falante" -> dez janelas por falante.
+  n_windows_per_speaker: 10
+
+  # Falantes que nao comportam 10 janelas disjuntas (o minimo observado e
+  # 64 segmentos no SE e 87 no NE; com >= 8 segmentos por janela, 64 segmentos
+  # dao no maximo 8 janelas). Aceitar menos janelas e CONTAR, em vez de
+  # sobrepor janelas e criar pseudo-replicacao dentro do falante.
+  allow_fewer_windows: true
+
+  # Campo usado como transcricao de referencia da janela.
+  reference_field: normalized_text
+
+  # Estimativas do texto ficam restritas a 20-69 anos.
+  age_range: [20, 69]
+
+  # Regioes em escopo. `fora_de_escopo` nunca entra.
+  regions: [NE, SE]

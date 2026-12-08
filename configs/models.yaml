@@ -1,0 +1,153 @@
+# Modelos avaliados na trilha de compreensao (execucao dos modelos sobre os itens).
+#
+# ATENCAO: `version` deve ser fixado no DIA da execucao e reportado no texto.
+# O `version` do ASR abaixo e PLACEHOLDER; a execucao completa recusa rodar
+# enquanto `contamination_checked` for false.
+
+# ASR UNICO compartilhado por todas as cascatas, para que a condicao `asr` varie
+# somente o LLM.
+asr:
+  spec:
+    provider: local
+    model_id: openai/whisper-large-v3
+    version: PLACEHOLDER-fixar-no-dia-da-execucao
+    role: asr
+    family: whisper
+    params:
+      language: pt
+      temperature: 0.0
+
+  # Verificacao de contaminacao do ASR. Whisper ajustado para PT-BR pode ter sido
+  # treinado sobre o proprio CORAA/MuPe. Enquanto isto for `false`, o script 06
+  # RECUSA a execucao completa (barato, e evita rodar a trilha inteira sobre um
+  # ASR possivelmente contaminado).
+  contamination_checked: false
+  contamination_note: >-
+    Verificar o card de treino do checkpoint. O card do whisper-large-v3 da
+    OpenAI nao lista as fontes do treino, entao a verificacao nao confirma
+    ausencia. NAO restringir ao split `test`: ver a nota abaixo.
+  # ATENCAO: restringir ao split `test` NAO e mitigacao viavel neste corpus.
+  # O `test` do CORAA-MUPE e enviesado para o NE: das 1.602 janelas, o `test`
+  # tem 91 do NE contra 40 do SE -- e apenas 10 falantes do NE e 4 do SE.
+  # Com 4 falantes num braco, o bootstrap no nivel do falante perde sentido, e o
+  # desbalanco se INVERTE (2,3:1 a favor do NE).
+  # A via defensavel e usar o checkpoint publicado `whisper-large-v3` (sem
+  # fine-tune PT-BR) e verificar o card contra CORAA/MuPe -- nao o recorte de
+  # split. O `whisper-base` NAO e alternativa: foi treinado nas 680k h do artigo
+  # original, tambem sem lista de fontes, e e 21x menor.
+  split_restriction: null
+
+# Modelos avaliados, por chave curta. `family` e o que permite o pareamento
+# nativo x cascata do desenho (mesmo LLM nas duas condicoes).
+#
+# Todos os model_id abaixo foram VERIFICADOS por chamada real na data de
+# `version`, com o proprio prompt do estudo. O que a verificacao achou esta em
+# cada bloco.
+#
+# `version` registra QUANDO rodamos, nao QUAL snapshot: so o gpt-4o tem snapshot
+# datado no id. E limitacao de reprodutibilidade a declarar no texto -- quem
+# re-rodar em outra data pode receber outros pesos sob o mesmo identificador.
+
+specs:
+  # Pareamento entre modalidades: a OPENAI NAO PODE SER PAREADA. O `gpt-audio-1.5`,
+  # unico multimodal deles, RECUSA entrada so de texto ("This model requires that
+  # either input content or output modality contain audio"), e `gpt-5`, `gpt-5.5`
+  # e `gpt-4o` recusam audio -- em chat.completions e na Responses API. Nao existe
+  # modelo da OpenAI que cubra os dois papeis.
+  #
+  # A saida com `modalities: [text, audio]` aceita texto na entrada, mas ai a
+  # condicao nativa DEGRADA: com audio na saida o modelo responde "nao tenho
+  # acesso direto ao conteudo do audio" em vez de escolher. Entao as duas formas
+  # que funcionam diferem na modalidade de SAIDA, e o delta entre condicoes
+  # misturaria via com modalidade de resposta.
+  #
+  # Decisao: a OpenAI entra SO na condicao `audio`, em `unpaired_extra`. A
+  # decomposicao Delta_ASR / Delta_raciocinio fica com Google e Qwen, que tem par
+  # de verdade. Verificado: teto 16 basta (respondeu 'D' com finish=stop).
+  openai_audio:
+    provider: openai
+    model_id: gpt-audio-1.5
+    version: 2026-10-18
+    role: audio_qa
+    family: openai
+    params: { temperature: 0.0, max_output_tokens: 16 }
+
+  # NAO E MODELO AVALIADO: entra apenas no controle textual, para que a
+  # familia OpenAI tambem seja checada quanto a itens respondiveis sem audio.
+  # Nao aparece em `paired` nem em `unpaired_extra`, logo nao roda na avaliacao.
+  #
+  # Por que gpt-4o e nao gpt-5.5: o gpt-5.5 RECUSA `max_tokens` (exige
+  # `max_completion_tokens`) e RECUSA `temperature: 0.7` -- e o controle precisa de
+  # amostragem. Ainda gasta 512 tokens de raciocinio para devolver uma letra. O
+  # `gpt-4o-2024-11-20` aceita os dois parametros, responde com 1 token e tem
+  # snapshot datado no proprio id, o que ajuda a reprodutibilidade.
+  openai_text:
+    provider: openai
+    model_id: gpt-4o-2024-11-20
+    version: 2026-10-18
+    role: text_qa
+    family: openai_control
+    params: { temperature: 0.0, max_output_tokens: 16 }
+
+  # ATENCAO ao teto: o Gemini 3.8 Flash gastou 209-283 tokens
+  # de RACIOCINIO para responder uma unica letra, e `thinking_budget=0` NAO
+  # desliga (testado: continua gastando e continua truncando). Com
+  # max_output_tokens=16 a resposta volta `text=None` com
+  # `finish_reason=MAX_TOKENS` -- item perdido em silencio, contado como nao
+  # interpretavel por configuracao nossa e nao por falha do modelo. Por isso 512.
+  #
+  # O raciocinio tambem VAZA para `response.text` como prefixo "thought\n". O
+  # parser (`run/parse.py`) extrai a letra corretamente pela estrategia
+  # `unica_letra_isolada` -- verificado, nenhuma mudanca de codigo necessaria.
+  google_audio:
+    provider: google
+    model_id: gemini-3.8-flash
+    version: 2026-10-18
+    role: audio_qa
+    family: google
+    params: { temperature: 0.0, max_output_tokens: 512 }
+  google_text:
+    provider: google
+    model_id: gemini-3.8-flash
+    version: 2026-10-18
+    role: text_qa
+    family: google
+    params: { temperature: 0.0, max_output_tokens: 512 }
+
+  # Peso aberto (Apache-2.0), hospedado na Novita -- a Alibaba Model Studio NAO
+  # serve este checkpoint, so variantes fechadas (ver .env.example).
+  #
+  # A variante servida e a *Thinking*, mas na verificacao ela NAO emitiu
+  # raciocinio: respondeu 'A' com 1 token de saida e `finish_reason=stop` mesmo
+  # com teto de 16. A armadilha do Gemini nao se aplica aqui. Audio tambem
+  # verificado: 378 tokens de audio para ~30 s, resposta 'A'.
+  qwen_audio:
+    provider: qwen
+    model_id: qwen/qwen3-omni-30b-a3b-thinking
+    version: 2026-10-18
+    role: audio_qa
+    family: qwen
+    params: { temperature: 0.0, max_output_tokens: 16 }
+  qwen_text:
+    provider: qwen
+    model_id: qwen/qwen3-omni-30b-a3b-thinking
+    version: 2026-10-18
+    role: text_qa
+    family: qwen
+    params: { temperature: 0.0, max_output_tokens: 16 }
+
+# Pareamento: para cada familia, o mesmo LLM entra como nativo (audio ->
+# resposta) e como ponta da cascata (ASR -> texto). E isso que faz a diferenca
+# entre as duas condicoes ser atribuivel a via, e nao ao modelo.
+#
+# A OpenAI nao esta aqui: nenhum modelo dela cobre os dois papeis
+# (ver o bloco de `openai_audio`). Restam duas familias pareadas.
+paired:
+  - { family: google, native: google_audio, cascade: google_text }
+  - { family: qwen,   native: qwen_audio,   cascade: qwen_text }
+
+# Pareamento entre modalidades: modelos que nao podem ser pareados entram FORA da
+# comparacao pareada. O `gpt-audio-1.5` so aceita audio, entao entra como NATIVO
+# extra. Ele contribui para a comparacao NE x SE da via
+# nativa, mas nao para a decomposicao, que exige as duas condicoes no mesmo LLM.
+unpaired_extra: [openai_audio]

@@ -1,0 +1,27 @@
+{
+ "normalizer_version": "v1",
+ "base_gap_pp": 1.5228448934942809,
+ "base_ci": [
+  0.09781217610241093,
+  2.957071057054363
+ ],
+ "bootstrap": {
+  "n_resamples": 5000,
+  "seed": 20261026
+ },
+ "speaker": {
+  "n": 165,
+  "n_sign_flips": 0,
+  "n_ci_crosses_zero": 12,
+  "gap_min_pp": 1.2760028884538686,
+  "gap_max_pp": 1.7999965951693535
+ },
+ "recording": {
+  "n_evaluated": 165,
+  "n_skipped": 0,
+  "n_sign_flips": 0,
+  "n_ci_crosses_zero": 12,
+  "gap_min_pp": 1.2760028884538686,
+  "gap_max_pp": 1.7999965951693535
+ }
+}

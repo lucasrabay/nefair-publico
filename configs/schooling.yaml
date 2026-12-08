@@ -1,0 +1,131 @@
+# Recuperacao de escolaridade a partir da narrativa (variavel CONSTRUIDA).
+#
+# POR QUE ESTE ARQUIVO EXISTE. O campo `education` do CORAA-MUPE e 'unknown'
+# para 118 dos 165 falantes elegiveis, e as covariaveis do modelo de regressao
+# excluem escolaridade por causa dessa cobertura.
+# Mas Leal et al. (2025) publicam, NESTE corpus, escolaridade com p < 0,01 e regiao nao
+# significativa -- e entre os 47 falantes com registro, o desequilibrio de
+# composicao (p_baixa NE - SE = 0,412) e, sozinho, suficiente para explicar a
+# lacuna regional inteira de +1,52 pp. Ou seja: a decisao de nao controlar
+# deixou de ser barata.
+#
+# A entrevista de historia de vida menciona escolaridade em 109 dos 118 casos.
+# O obstaculo nao e ausencia de informacao, e ATRIBUICAO: 82 dos 118 citam
+# nivel alto E baixo no mesmo depoimento, porque a pessoa fala da escola dela e
+# tambem da do filho, do pai, do irmao. Regex nao resolve atribuicao.
+#
+# O QUE ESTA VARIAVEL E E O QUE NAO E. E construida por nos, com protocolo
+# validado, NAO metadado do corpus. Entra como ANALISE DE SENSIBILIDADE, nunca
+# como resultado primario -- erro de medicao numa covariavel de ajuste atenua a
+# correcao na direcao do nulo, isto e, SUB-CORRIGE e faz a lacuna parecer mais
+# robusta do que e. Essa e a direcao que favorece a nossa hipotese, logo a
+# perigosa.
+
+# ------------------------------------------------------------------ extracao
+extraction:
+  # A fonte e a transcricao de REFERENCIA (`normalized_text`), nunca a hipotese
+  # do ASR: a referencia e revisada por humano e independente do que estamos
+  # avaliando. Codificar da saida do ASR criaria circularidade -- a variavel
+  # sairia do texto cuja qualidade varia com ela.
+  reference_field: normalized_text
+  # Segmentos vizinhos mantidos de cada lado de um casamento de marcador. A
+  # atribuicao depende do entorno: "minha filha fez faculdade" so se distingue
+  # de "eu fiz faculdade" com contexto.
+  context_segments: 2
+  # Teto de segmentos por falante, para custo previsivel. REVISADO apos a
+  # primeira validacao reprovar: 40 era baixo demais (31 de 46 falantes o
+  # estouravam) E a truncagem pegava os PRIMEIROS trechos, que numa historia de
+  # vida sao sempre a infancia -- a mencao de faculdade caia fora em 28 casos.
+  # Agora a truncagem e uniforme ao longo da entrevista (`extract_passages`) e o
+  # teto cobre a mediana real sem corte: sem teto o custo total seria ~250k
+  # tokens de entrada (~US$ 1,25), logo o teto existe so contra caso patologico.
+  max_segments: 200
+
+# ------------------------------------------------------------------- modelo
+model:
+  provider: anthropic
+  model_id: claude-opus-5-5
+  version: "2026-10-16"
+  role: text_qa
+  family: schooling_coder
+  params:
+    effort: medium
+    max_output_tokens: 2000
+  # Cego para regiao POR DESENHO: o prompt recebe so o texto dos trechos, sem
+  # `birth_state`, sem `speaker_code`, sem nada regional. Se visse, poderia usar
+  # pista regional para adivinhar escolaridade e o confundidor entraria embutido
+  # na propria variavel de ajuste.
+  blind_to_region: true
+
+cache_path: outputs/schooling_cache.jsonl
+
+# ------------------------------------------------------- tabela de mapeamento
+# DECLARADA ANTES DE RODAR, nao durante. As categorias sao as do proprio campo
+# `education` do corpus, para que o recuperado seja comparavel ao registrado.
+# O vocabulario e o do sistema educacional brasileiro, incluindo o antigo.
+mapping:
+  none:
+    - nao estudei
+    - sem estudo
+    - analfabeto
+    - nao sei ler
+    - nunca fui a escola
+    - nao tive estudo
+  elementary:
+    - primario
+    - ensino fundamental
+    - primeiro grau
+    - mobral
+    - "ate a quarta serie"
+    - "ate a oitava serie"
+    # `ginasio` e do sistema pre-1971 e corresponde a 5a-8a serie, logo
+    # fundamental. Ambiguo o bastante para a frase bruta ir ao lado na saida.
+    - ginasio
+  high:
+    - segundo grau
+    - colegial
+    - ensino medio
+    - curso tecnico
+    # `cientifico` e `classico` eram as duas trilhas do colegial pre-1971.
+    - cientifico
+    - classico
+    # `normal` / `magisterio` e formacao de professor de nivel MEDIO, nao
+    # superior -- confusao frequente que mudaria a classificacao de estrato.
+    - normal
+    - magisterio
+    # `supletivo` depende do nivel que supriu; so classifica como medio quando o
+    # trecho disser o nivel. Senao, indeterminado.
+    - supletivo
+  college:
+    - faculdade
+    - universidade
+    - graduacao
+    - bacharelado
+    - licenciatura
+    - me formei em
+  master:
+    - mestrado
+    # `pos-graduacao` NAO entra aqui: no Brasil cobre especializacao lato sensu,
+    # que nao e mestrado. Trecho que diga so "pos" vai para `college`, com a
+    # frase bruta registrada.
+  phd:
+    - doutorado
+
+# --------------------------------------------------------- portao, PRE-REGISTRADO
+# Escrito antes de ver qualquer resultado. Se o portao reprovar, a variavel nao
+# e usada e a limitacao entra declarada no texto, como seria sem esta
+# recuperacao.
+gate:
+  # A binaria e o que a padronizacao de fato usa (baixa = none|elementary).
+  # Por isso o criterio principal e nela, nao na escala de seis categorias.
+  binary_agreement_min: 0.85
+  # Se o modelo se recusar a decidir em mais de um quarto dos casos, a variavel
+  # recuperada tem cobertura pior do que parece e nao compra poder.
+  indeterminate_max: 0.25
+  # CRITERIO DECISIVO E FACIL DE ESQUECER: a concordancia tem de ser PARECIDA
+  # nas duas regioes. Protocolo que acerta mais no SE que no NE produz variavel
+  # diferencialmente ruidosa, e ajustar por ela enviesa a lacuna em vez de
+  # corrigi-la. Diferenca maxima admitida entre as concordancias por regiao.
+  max_regional_agreement_gap: 0.15
+  # Rotulo baixo/alto usado na binaria.
+  low_levels: [none, elementary]

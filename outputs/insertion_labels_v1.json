@@ -1,0 +1,304 @@
+{
+ "rotulos": [
+  {
+   "id": "MA_HV008__w06:h13",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV236__w10:h0",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV047__w04:h73",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV240__w04:h46",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV194__w10:h149",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV100__w01:h59",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV266__w07:h32",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MB_HV089__w10:h37",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV041__w10:h28",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV022__w04:h79",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV266__w08:h79",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV132__w06:h63",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV076__w02:h43",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV067__w01:h98",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV007__w03:h1",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV243__w08:h55",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV060__w07:h88",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV070__w07:h76",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV012__w05:h0",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV020__w10:h0",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV266__w07:h62",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV107__w06:h86",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV099__w01:h46",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV132__w02:h44",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV070__w05:h83",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV207__w07:h106",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV250__w08:h32",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV269__w06:h103",
+   "category": "forma_escrita",
+   "blind": true
+  },
+  {
+   "id": "MA_HV189__w03:h103",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV068__w02:h18",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV091__w01:h25",
+   "category": "forma_escrita",
+   "blind": true
+  },
+  {
+   "id": "MA_HV005__w04:h0",
+   "category": "indecidivel",
+   "blind": true
+  },
+  {
+   "id": "MA_HV106__w04:h90",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV233__w06:h102",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV197__w07:h24",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV038__w03:h159",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV261__w09:h96",
+   "category": "indecidivel",
+   "blind": true
+  },
+  {
+   "id": "MA_HV167__w04:h88",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV111__w04:h63",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV233__w08:h47",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV226__w09:h102",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV269__w07:h98",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV079__w07:h38",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV075__w01:h13",
+   "category": "forma_escrita",
+   "blind": true
+  },
+  {
+   "id": "MA_HV008__w06:h36",
+   "category": "forma_escrita",
+   "blind": true
+  },
+  {
+   "id": "MA_HV107__w10:h24",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV007__w05:h81",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV266__w08:h19",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV126__w08:h55",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV106__w07:h124",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MB_HV093__w01:h22",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV132__w01:h46",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV019__w02:h122",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV077__w04:h92",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV160__w05:h23",
+   "category": "desalinhamento",
+   "blind": true
+  },
+  {
+   "id": "MA_HV068__w09:h48",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV238__w01:h98",
+   "category": "alucinacao",
+   "blind": true
+  },
+  {
+   "id": "MA_HV167__w02:h61",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV015__w08:h42",
+   "category": "omitida_na_referencia",
+   "blind": true
+  },
+  {
+   "id": "MA_HV229__w10:h10",
+   "category": "omitida_na_referencia",
+   "blind": true
+  }
+ ]
+}

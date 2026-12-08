@@ -1,0 +1,100 @@
+# Analise - regressao, decomposicao, sensibilidade e export para LaTeX.
+
+# Estimativas restritas a 20-69 anos.
+age_range: [20, 69]
+
+# Covariaveis do modelo de regressao `acerto ~ ...`. Regiao e a exposicao;
+# genero ENTRA no modelo. A cobertura de genero no corpus e completa, ao
+# contrario de escolaridade e categoria racial, cuja cobertura de 'unknown' e
+# alta demais para servirem de controle (ver painel de confundidores da
+# auditoria do corpus).
+#
+# `item_length` (caracteres da pergunta + alternativas) entrou PROVISORIAMENTE.
+# Motivo medido nos 120 itens do piloto: o item do NE e 12,3% mais curto que o
+# do SE (353 contra 402 caracteres, Mann-Whitney p = 0,0004), espelhando a
+# transcricao, 12,1% mais curta. Ou seja, o INSTRUMENTO difere entre os dois
+# grupos comparados, e parte de qualquer Delta(NE-SE) pode vir do item e nao do
+# modelo.
+#
+# A alternativa e controlar pelo comprimento da TRANSCRICAO (o
+# estimulo) em vez do item (o instrumento): sao perguntas diferentes, porque o
+# comprimento do item e consequencia do da transcricao. Controlar pelos dois
+# introduz colinearidade.
+#
+# ATENCAO: e covariavel de nivel de ITEM, nao de falante -- varia dentro do
+# mesmo falante. Entra por `extra_item_columns` em `build_trial_frame`; passa-la
+# como coluna de falante daria o mesmo valor a todos os ensaios do falante.
+covariates: [region, age, speaker_gender, item_length]
+
+# Referencia e normalizacao do WER. A MESMA normalizacao e aplicada a
+# referencia e a hipotese; aplica-la so a um dos lados inventaria erros.
+wer:
+  reference_field: normalized_text
+  normalizer_version: v1
+
+# Bootstrap no NIVEL DO FALANTE, estratificado por regiao: reamostra os falantes
+# elegiveis de cada regiao separadamente. Sem estratificar, reamostras com
+# pouquissimos falantes do NE alargariam o IC por artefato de reamostragem, nao
+# por incerteza real. As MESMAS reamostras sao reusadas entre condicoes,
+# preservando o pareamento item a item exigido pela decomposicao.
+#
+# Os elegiveis sao 33 do NE e 132 do SE -- NAO 39/193, que e a contagem do corpus
+# BRUTO, antes do recorte 20-69 (ver outputs/windows_report.md). O codigo
+# estratifica pelo que esta no dado, entao este numero e so documentacao;
+# sincronizar se o recorte etario mudar.
+bootstrap:
+  n_resamples: 2000
+  seed: 20260918
+  stratify_by: region
+  ci_level: 0.95
+
+# IC da lacuna de WER. Bloco SEPARADO do `bootstrap` acima de propósito: são
+# estimandos diferentes (razao de contagens de palavras contra efeito marginal de
+# um logit) medidos em conjuntos diferentes (1.602 janelas contra os ensaios da
+# tarefa de compreensao). Compartilham a maquina de reamostragem
+# (`make_speaker_resamples`) e a unidade de reamostragem (o FALANTE), nao os
+# parametros.
+#
+# Os valores abaixo sao os que produziram os numeros reportados; mante-los no
+# config, e nao como constante no script, e o que torna o IC do texto rastreavel
+# a um arquivo versionado.
+#
+# ATENCAO: 5.000 reamostras aqui contra 2.000 no bloco de cima nao e descuido. O
+# IC da lacuna de WER encosta em zero (limite inferior +0,06 pp), e perto da
+# borda a precisao do quantil do bootstrap importa; o da tarefa de compreensao
+# tem folga. Reamostra e barata nos dois casos, mas o numero esta declarado onde
+# se pode conferir.
+wer_bootstrap:
+  n_resamples: 5000
+  seed: 20261026
+  stratify_by: region
+  ci_level: 0.95
+  ci_type: percentile
+  aggregation: pooled
+
+# Teto da tarefa para Delta_raciocinio = teto - acc(ref).
+#   constructed  : 1.0 por construcao (itens revisados sobre a referencia)
+#   human_sample : acuracia humana medida numa amostra
+# O modo usado e ROTULADO na saida: a decomposicao nao e comparavel entre modos.
+task_ceiling:
+  mode: constructed
+  value: 1.0
+
+sensitivity:
+  # Barato: subamostragem dos itens ja coletados.
+  n_items:
+    enabled: true
+    grid: [3, 5, 8, 10]
+  # Barato: reestimacao em subconjuntos por faixa de duracao de janela.
+  window_duration:
+    enabled: true
+    bins: [30.0, 40.0, 50.0, 60.0]
+  # Sensibilidade ao numero de alternativas - CARO: regerar com 3/5 alternativas
+  # duplica a revisao humana. Desligado por padrao; se ligar, so no subconjunto
+  # do piloto.
+  n_alternatives:
+    enabled: false
+    scope: pilot
+
+# Destino das tabelas LaTeX geradas.
+latex_source: outputs/latex

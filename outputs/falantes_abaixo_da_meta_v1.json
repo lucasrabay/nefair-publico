@@ -1,0 +1,129 @@
+{
+ "target_windows": 10,
+ "n_eligible_speakers": 165,
+ "n_below_target": 8,
+ "note": "descritivo; sem intervalo de confiança nem teste",
+ "below_target_by_age_band": {
+  "20-39": 6,
+  "40-59": 1,
+  "60-69": 1
+ },
+ "speech_total_s_quartiles_all_eligible": {
+  "q1": 3120.780029296875,
+  "median": 4264.97412109375
+ },
+ "below_target_speech_position": {
+  "below_q1_of_all": 8,
+  "below_median_of_all": 8,
+  "below_median_of_own_region": 8
+ },
+ "groups": {
+  "NE": {
+   "all": {
+    "n_speakers": 33,
+    "age_median": 45.0,
+    "n_segments_median": 1083.0,
+    "speech_total_s_median": 3749.580078125,
+    "segment_mean_s_median": 3.577472448348999
+   },
+   "below_target": {
+    "n_speakers": 5,
+    "age_median": 39.0,
+    "n_segments_median": 342.0,
+    "speech_total_s_median": 1315.02294921875,
+    "segment_mean_s_median": 3.363328218460083
+   },
+   "at_target": {
+    "n_speakers": 28,
+    "age_median": 48.5,
+    "n_segments_median": 1109.5,
+    "speech_total_s_median": 4058.6650390625,
+    "segment_mean_s_median": 3.604727268218994
+   }
+  },
+  "SE": {
+   "all": {
+    "n_speakers": 132,
+    "age_median": 49.0,
+    "n_segments_median": 1014.0,
+    "speech_total_s_median": 4294.025390625,
+    "segment_mean_s_median": 4.412698268890381
+   },
+   "below_target": {
+    "n_speakers": 3,
+    "age_median": 34.0,
+    "n_segments_median": 94.0,
+    "speech_total_s_median": 272.88800048828125,
+    "segment_mean_s_median": 4.228265762329102
+   },
+   "at_target": {
+    "n_speakers": 129,
+    "age_median": 49.0,
+    "n_segments_median": 1020.0,
+    "speech_total_s_median": 4315.494140625,
+    "segment_mean_s_median": 4.419049263000488
+   }
+  },
+  "NE+SE": {
+   "all": {
+    "n_speakers": 165,
+    "age_median": 49.0,
+    "n_segments_median": 1020.0,
+    "speech_total_s_median": 4264.97412109375,
+    "segment_mean_s_median": 4.289791584014893
+   },
+   "below_target": {
+    "n_speakers": 8,
+    "age_median": 34.5,
+    "n_segments_median": 268.5,
+    "speech_total_s_median": 985.4359741210938,
+    "segment_mean_s_median": 3.6042122840881348
+   },
+   "at_target": {
+    "n_speakers": 157,
+    "age_median": 49.0,
+    "n_segments_median": 1039.0,
+    "speech_total_s_median": 4283.55078125,
+    "segment_mean_s_median": 4.322291851043701
+   }
+  }
+ },
+ "by_age_band": [
+  {
+   "age_band": "20-39",
+   "NE_n": 11,
+   "NE_below_target": 3,
+   "NE_speech_total_s_median": 3557.47802734375,
+   "SE_n": 30,
+   "SE_below_target": 3,
+   "SE_speech_total_s_median": 3747.607421875,
+   "all_n": 41,
+   "all_below_target": 6,
+   "all_speech_total_s_median": 3683.447998046875
+  },
+  {
+   "age_band": "40-59",
+   "NE_n": 16,
+   "NE_below_target": 1,
+   "NE_speech_total_s_median": 3873.21240234375,
+   "SE_n": 74,
+   "SE_below_target": 0,
+   "SE_speech_total_s_median": 4537.64404296875,
+   "all_n": 90,
+   "all_below_target": 1,
+   "all_speech_total_s_median": 4354.1904296875
+  },
+  {
+   "age_band": "60-69",
+   "NE_n": 6,
+   "NE_below_target": 1,
+   "NE_speech_total_s_median": 4016.28564453125,
+   "SE_n": 28,
+   "SE_below_target": 0,
+   "SE_speech_total_s_median": 4642.9853515625,
+   "all_n": 34,
+   "all_below_target": 1,
+   "all_speech_total_s_median": 4452.8837890625
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "normalizer_version": "v1",
+ "n_pairs": 22879,
+ "reference_words": {
+  "NE": 33962,
+  "SE": 145639
+ },
+ "by_kind": [
+  {
+   "kind": "substitute",
+   "NE_n": 2638,
+   "NE_per100": 7.767504858371121,
+   "SE_n": 8302,
+   "SE_per100": 5.700396185087786,
+   "gap_per100": 2.067108673283335
+  },
+  {
+   "kind": "insert",
+   "NE_n": 1219,
+   "NE_per100": 3.589305694599847,
+   "SE_n": 4852,
+   "SE_per100": 3.3315252095935843,
+   "gap_per100": 0.2577804850062626
+  },
+  {
+   "kind": "delete",
+   "NE_n": 1151,
+   "NE_per100": 3.3890819150815616,
+   "SE_n": 4717,
+   "SE_per100": 3.2388302583785937,
+   "gap_per100": 0.15025165670296792
+  }
+ ],
+ "by_category": [
+  {
+   "category": "reducao_falada",
+   "NE_n": 108,
+   "NE_per100": 0.31800247335257054,
+   "SE_n": 278,
+   "SE_per100": 0.19088293657605448,
+   "gap_per100": 0.12711953677651605
+  },
+  {
+   "category": "diacritico",
+   "NE_n": 50,
+   "NE_per100": 0.14722336729285673,
+   "SE_n": 252,
+   "SE_per100": 0.17303057560131557,
+   "gap_per100": -0.02580720830845884
+  },
+  {
+   "category": "plural_s",
+   "NE_n": 200,
+   "NE_per100": 0.5888934691714269,
+   "SE_n": 338,
+   "SE_per100": 0.23208069267160583,
+   "gap_per100": 0.3568127764998211
+  },
+  {
+   "category": "nao_classificado",
+   "NE_n": 2280,
+   "NE_per100": 6.713385548554267,
+   "SE_n": 7434,
+   "SE_per100": 5.104401980238809,
+   "gap_per100": 1.6089835683154572
+  }
+ ],
+ "proposed_entries": 68,
+ "min_occurrences": 3,
+ "exclusion_ledger": [
+  "- Entradas (janela): 1602",
+  "  - subtotal descartado: 0",
+  "- **Retidas: 1602**"
+ ]
+}

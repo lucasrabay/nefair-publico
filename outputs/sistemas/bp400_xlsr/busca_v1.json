@@ -1,0 +1,312 @@
+{
+ "preregistro": "docs/preregistro_busca.md",
+ "versao": "v1",
+ "model_key": "bp400_xlsr",
+ "normalizer_version": "v1",
+ "key_set_sha256": "09718a5631100faf2de5f3bfde6b7d31efdea7e408acad7f9127d59fdff8c3c1",
+ "consultas_sha256": "7ff4cfdd9c9909a64bda343f2d2d18653cfd6f851cb211f637e6b0080f639f81",
+ "bootstrap": {
+  "n_resamples": 5000,
+  "seed": 20261026,
+  "stratify_by": "region",
+  "ci_level": 0.95,
+  "stratum_sizes": {
+   "NE": 33,
+   "SE": 132
+  },
+  "unit": "falante"
+ },
+ "unidades": {
+  "taxas": "% das unidades com falha (documento fora dos primeiros k)",
+  "lacuna": "NE − SE, em pontos percentuais",
+  "razao": "NE / SE"
+ },
+ "portao": {
+  "aprovado": true,
+  "arquivo": "busca_portao_v1.json"
+ },
+ "no_piso": {
+  "P1": false,
+  "S1_top1": false,
+  "S1_top10": false,
+  "S2_top1": false,
+  "S2_top10": false,
+  "S3": false,
+  "S4": false
+ },
+ "primario": {
+  "P1": {
+   "definicao": "par (termo, janela relevante) fora dos 10 primeiros",
+   "n_pares": {
+    "NE": 3786,
+    "SE": 18222
+   },
+   "ne": 38.69519281563655,
+   "se": 28.81132696740204,
+   "lacuna": 9.883865848234514,
+   "lacuna_ic": [
+    5.591051011681183,
+    13.977255619248954
+   ],
+   "nivel_lacuna": "replica",
+   "frac_positiva": 1.0,
+   "razao": 1.3430548637838653,
+   "razao_ic": [
+    1.190555049771786,
+    1.4957164211400473
+   ],
+   "nivel_razao": "replica",
+   "n_reamostras": 5000,
+   "n_reamostras_sem_razao": 0
+  },
+  "P2": {
+   "definicao": "P1 com a escolaridade controlada (padronização direta)",
+   "n_falantes": 151,
+   "field": "WER",
+   "crude_pp": 10.432715312543412,
+   "standardized_pp": 8.533466174863946,
+   "explained_pp": 1.8992491376794653,
+   "ci_lo_pp": 3.9456321123198657,
+   "ci_hi_pp": 13.153735230800491,
+   "crosses_zero": false,
+   "frac_positive": 0.9998,
+   "weights": {
+    "alta": 0.8079470198675497,
+    "baixa": 0.19205298013245034
+   },
+   "cells": {
+    "alta": {
+     "NE": 35.57142857142857,
+     "SE": 27.54183612240816
+    },
+    "baixa": {
+     "NE": 42.13166144200627,
+     "SE": 31.4784506273868
+    }
+   },
+   "n_speakers": {
+    "alta": {
+     "NE": 18,
+     "SE": 104
+    },
+    "baixa": {
+     "NE": 14,
+     "SE": 15
+    }
+   },
+   "n_resamples": 5000,
+   "n_undefined_resamples": 0,
+   "standardized_ne_pct": 36.83134084458588,
+   "standardized_se_pct": 28.297874669721935,
+   "ratio": 1.3015585542893988,
+   "ratio_ci_lo": 1.1363746609581966,
+   "ratio_ci_hi": 1.4743764651548084,
+   "nivel_lacuna": "replica",
+   "nivel_razao": "replica"
+  }
+ },
+ "secundarios": {
+  "S1": {
+   "top1": {
+    "ne": 51.356589147286826,
+    "se": 39.63075820039433,
+    "lacuna": 11.72583094689249,
+    "lacuna_ic": [
+     5.9204609660944225,
+     17.695244942273213
+    ],
+    "nivel_lacuna": "replica",
+    "frac_positiva": 1.0,
+    "razao": 1.2958770278277396,
+    "razao_ic": [
+     1.1470364130953354,
+     1.4539043594623893
+    ],
+    "nivel_razao": "replica",
+    "n_reamostras": 5000,
+    "n_reamostras_sem_razao": 0
+   },
+   "top10": {
+    "ne": 49.41860465116279,
+    "se": 37.9637927944076,
+    "lacuna": 11.454811856755187,
+    "lacuna_ic": [
+     5.809116485810262,
+     17.1124778110978
+    ],
+    "nivel_lacuna": "replica",
+    "frac_positiva": 1.0,
+    "razao": 1.3017299119397412,
+    "razao_ic": [
+     1.1516986504474225,
+     1.4606246407420769
+    ],
+    "nivel_razao": "replica",
+    "n_reamostras": 5000,
+    "n_reamostras_sem_razao": 0
+   }
+  },
+  "S2": {
+   "top1": {
+    "ne": 44.911504424778755,
+    "se": 32.68684166527336,
+    "lacuna": 12.224662759505394,
+    "lacuna_ic": [
+     6.897912189138744,
+     17.519854067088133
+    ],
+    "nivel_lacuna": "replica",
+    "frac_positiva": 1.0,
+    "razao": 1.3739933911232827,
+    "razao_ic": [
+     1.2070065294215264,
+     1.5468608776846373
+    ],
+    "nivel_razao": "replica",
+    "n_reamostras": 5000,
+    "n_reamostras_sem_razao": 0
+   },
+   "top10": {
+    "ne": 15.117994100294984,
+    "se": 10.132084935629493,
+    "lacuna": 4.985909164665491,
+    "lacuna_ic": [
+     1.7782931884627433,
+     8.001187273774203
+    ],
+    "nivel_lacuna": "replica",
+    "frac_positiva": 0.9996,
+    "razao": 1.4920911338921503,
+    "razao_ic": [
+     1.1681882676128426,
+     1.8435302816725967
+    ],
+    "nivel_razao": "replica",
+    "n_reamostras": 5000,
+    "n_reamostras_sem_razao": 0
+   },
+   "mrr": {
+    "ne": 0.6497294402991306,
+    "se": 0.749417058261733,
+    "lacuna": -0.09968761796260239,
+    "lacuna_ic": [
+     -0.14406917904367417,
+     -0.05427830436269643
+    ],
+    "nota": "MRR_NE − MRR_SE; negativo = NE pior"
+   }
+  },
+  "S3": {
+   "ne": 37.59915388683236,
+   "se": 27.98792204227285,
+   "lacuna": 9.611231844559514,
+   "lacuna_ic": [
+    5.540491612538108,
+    13.440052899381058
+   ],
+   "nivel_lacuna": "replica",
+   "frac_positiva": 1.0,
+   "razao": 1.3434064104524355,
+   "razao_ic": [
+    1.1933920372899134,
+    1.4915677806114058
+   ],
+   "nivel_razao": "replica",
+   "n_reamostras": 5000,
+   "n_reamostras_sem_razao": 0
+  },
+  "S4": {
+   "ne": 37.06995412844037,
+   "se": 28.24644549763033,
+   "lacuna": 8.82350863081004,
+   "lacuna_ic": [
+    4.62988684650361,
+    12.798729676409156
+   ],
+   "nivel_lacuna": "replica",
+   "frac_positiva": 1.0,
+   "razao": 1.3123758928021676,
+   "razao_ic": [
+    1.1605848225527677,
+    1.4631974436915185
+   ],
+   "nivel_razao": "replica",
+   "n_reamostras": 5000,
+   "n_reamostras_sem_razao": 0
+  },
+  "S5": {
+   "NE": {
+    "janelas_intrusas": 369,
+    "palavras_de_referencia": 33962,
+    "por_mil_palavras": 10.865084506212826
+   },
+   "SE": {
+    "janelas_intrusas": 1189,
+    "palavras_de_referencia": 145639,
+    "por_mil_palavras": 8.164021999601754
+   }
+  },
+  "S6": {
+   "proxy": {
+    "ne": 35.007136369534194,
+    "se": 26.33982078648479,
+    "lacuna": 8.667315583049401,
+    "lacuna_ic": [
+     4.571434608571136,
+     12.57456210668735
+    ],
+    "nivel_lacuna": "replica",
+    "frac_positiva": 1.0,
+    "razao": 1.3290575001746665,
+    "razao_ic": [
+     1.1715705452736573,
+     1.4867494791087132
+    ],
+    "nivel_razao": "replica",
+    "n_reamostras": 5000,
+    "n_reamostras_sem_razao": 0
+   },
+   "diferenca_pp": 1.2165502651851123,
+   "diferenca_ic_pp": [
+    -0.01520029988323683,
+    2.542536843770033
+   ],
+   "razao_das_razoes": 1.01053179686158,
+   "razao_das_razoes_ic": [
+    0.9746350539712386,
+    1.0506440641290984
+   ]
+  },
+  "S7": {
+   "ne": 38.825295166440135,
+   "se": 29.083604974845457,
+   "lacuna": 9.741690191594682,
+   "lacuna_ic": [
+    5.581266301392958,
+    13.739018059557997
+   ],
+   "nivel_lacuna": "replica",
+   "frac_positiva": 1.0,
+   "razao": 1.3349547004238407,
+   "razao_ic": [
+    1.1876980001311244,
+    1.4829701027265458
+   ],
+   "nivel_razao": "replica",
+   "n_reamostras": 5000,
+   "n_reamostras_sem_razao": 0
+  }
+ },
+ "empates_na_borda": {
+  "P1": {
+   "1": 36,
+   "10": 2
+  },
+  "S3": {
+   "10": 0
+  },
+  "S4": {
+   "10": 4
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "system": "bp400_xlsr",
+ "protocolo": "200 primeiras janelas em ordem de window_id, 3 execuções",
+ "arquivos": {
+  "outputs/asr/transcricoes_informante_bp400.jsonl": "68aa332bd8b14da0c2d2eb3a7ea221e1bc22c3af0e4ad71b8b2c8c3cb80dc9ca",
+  "outputs/asr/transcricoes_informante_bp400_det1.jsonl": "212b1a2d0d1c39c3b514b5d4fc99261a2d8e46fe271c5dcde134c0dbc58f67af",
+  "outputs/asr/transcricoes_informante_bp400_det2.jsonl": "dfb59b638468a27bb22e04e8146756d79ef8778ac48d556a6c437bd2b0366af9"
+ },
+ "det1_det2_bytes_identicos": false,
+ "janelas_identicas_nas_tres": 200,
+ "transcricoes_identicas": 600,
+ "transcricoes_comparadas": 600,
+ "comparacoes": {
+  "principal_x_det1": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  },
+  "principal_x_det2": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  },
+  "det1_x_det2": {
+   "janelas": 200,
+   "identicas": 200,
+   "diferentes": 0,
+   "exemplos": []
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "system": "bp400_xlsr",
+ "preregistro": "docs/preregistro_familias_asr.md §8",
+ "aprovado": true,
+ "checagens": {
+  "registros": {
+   "ok": true,
+   "valor": 1602,
+   "regra": "== 1602"
+  },
+  "registros_fora_do_recorte": {
+   "ok": true,
+   "valor": 0,
+   "regra": "== 0"
+  },
+  "vazios": {
+   "ok": true,
+   "valor": 0,
+   "regra": "<= 1%"
+  },
+  "tokens_proibidos": {
+   "ok": true,
+   "valor": {
+    "<pad>": 0,
+    "<s>": 0,
+    "</s>": 0
+   },
+   "regra": "todos == 0"
+  },
+  "unk_reportado": {
+   "ok": true,
+   "valor": 0,
+   "regra": "contado, não reprova"
+  },
+  "caracteres_fora_do_vocabulario": {
+   "ok": true,
+   "valor": [],
+   "regra": "nenhum"
+  },
+  "razao_palavras_hip_ref": {
+   "ok": true,
+   "valor": 0.9081,
+   "regra": "em [0.75; 1.1]"
+  },
+  "cuda_l4": {
+   "ok": true,
+   "valor": {
+    "cuda_disponivel": true,
+    "dispositivo": "NVIDIA L4"
+   },
+   "regra": "CUDA disponível e GPU L4"
+  },
+  "wer_agregado": {
+   "ok": true,
+   "valor": 0.2841,
+   "regra": "em [0.25; 0.5]"
+  },
+  "wer_split_test_descritivo": {
+   "ok": true,
+   "valor": 0.3449,
+   "regra": "descritivo"
+  }
+ }
+}

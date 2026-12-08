@@ -1,0 +1,854 @@
+{
+ "listado_em": "2026-11-07T16:21:46.553629+00:00",
+ "api_version": "2025-10-15",
+ "modelos": [
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/e6dca64f-af47-40a4-b478-55cf8b578fda/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2020-07-15T00:00:00Z",
+     "transcriptionDateTime": "2021-07-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Acoustic",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/e6dca64f-af47-40a4-b478-55cf8b578fda?api-version=2025-10-15",
+   "displayName": "20190601 (v2.5.1 Unified)",
+   "description": "Unified",
+   "locale": "pt-BR",
+   "createdDateTime": "2019-10-11T03:00:00Z",
+   "lastActionDateTime": "2019-10-11T03:30:00Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/dbb22bc5-e778-4544-8015-9a31fa541569/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2021-01-15T00:00:00Z",
+     "transcriptionDateTime": "2021-10-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/dbb22bc5-e778-4544-8015-9a31fa541569?api-version=2025-10-15",
+   "displayName": "20190826",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2019-10-11T04:00:00Z",
+   "lastActionDateTime": "2019-10-11T13:47:27Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/76fdca2f-98a9-425f-94f0-a3bf810b06e7/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2021-04-15T00:00:00Z",
+     "transcriptionDateTime": "2022-04-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/76fdca2f-98a9-425f-94f0-a3bf810b06e7?api-version=2025-10-15",
+   "displayName": "20200115",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2020-01-22T13:57:29Z",
+   "lastActionDateTime": "2020-01-22T14:14:05Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/b2a1fbfb-cd3e-4006-8b8e-1707edc61bd1/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2021-07-15T00:00:00Z",
+     "transcriptionDateTime": "2021-07-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Acoustic",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/b2a1fbfb-cd3e-4006-8b8e-1707edc61bd1?api-version=2025-10-15",
+   "displayName": "20190620 (v4.0 Unified)",
+   "description": "Unified",
+   "locale": "pt-BR",
+   "createdDateTime": "2020-07-23T08:04:30Z",
+   "lastActionDateTime": "2020-07-23T08:10:50Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/be42eadb-0de4-4ff1-9b5c-892712e612ba/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2022-04-15T00:00:00Z",
+     "transcriptionDateTime": "2023-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Acoustic",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/be42eadb-0de4-4ff1-9b5c-892712e612ba?api-version=2025-10-15",
+   "displayName": "20201015",
+   "description": "pt-BR base model (supports customization with audio)",
+   "locale": "pt-BR",
+   "createdDateTime": "2020-10-30T08:30:55Z",
+   "lastActionDateTime": "2020-10-30T08:33:07Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/b4248bd8-4568-443f-b73e-64eebd5cc80e/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2022-04-15T00:00:00Z",
+     "transcriptionDateTime": "2023-04-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/b4248bd8-4568-443f-b73e-64eebd5cc80e?api-version=2025-10-15",
+   "displayName": "20210113",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2021-01-22T15:43:48Z",
+   "lastActionDateTime": "2021-01-22T15:47:34Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/c6c61279-ff29-4a86-a5b1-610f8c62b97b/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2022-04-15T00:00:00Z",
+     "transcriptionDateTime": "2023-04-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/c6c61279-ff29-4a86-a5b1-610f8c62b97b?api-version=2025-10-15",
+   "displayName": "20210319",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2021-03-26T15:38:43Z",
+   "lastActionDateTime": "2021-03-26T15:43:53Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/4e2496f2-03f1-4308-9c96-1e2f744e0c60/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2022-07-15T00:00:00Z",
+     "transcriptionDateTime": "2023-07-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/4e2496f2-03f1-4308-9c96-1e2f744e0c60?api-version=2025-10-15",
+   "displayName": "20210615",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2021-06-21T07:10:07Z",
+   "lastActionDateTime": "2021-06-21T07:11:42Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/153f6dd6-b1b6-4f6e-aadc-9cdc76580cda/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2022-10-15T00:00:00Z",
+     "transcriptionDateTime": "2023-10-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/153f6dd6-b1b6-4f6e-aadc-9cdc76580cda?api-version=2025-10-15",
+   "displayName": "20210705",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2021-07-13T08:06:05Z",
+   "lastActionDateTime": "2021-07-13T08:09:26Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/bbc9bbfd-473b-454c-853b-2079cdb0d9fa/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2023-01-15T00:00:00Z",
+     "transcriptionDateTime": "2024-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Acoustic",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/bbc9bbfd-473b-454c-853b-2079cdb0d9fa?api-version=2025-10-15",
+   "displayName": "20210705 + customization with audio files",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2021-12-20T00:08:00Z",
+   "lastActionDateTime": "2022-05-05T12:10:28Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/282027f7-7c26-4016-8508-94969636a1f3/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2023-01-15T00:00:00Z",
+     "transcriptionDateTime": "2024-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/282027f7-7c26-4016-8508-94969636a1f3?api-version=2025-10-15",
+   "displayName": "20211221",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2022-01-12T13:00:45Z",
+   "lastActionDateTime": "2022-01-12T13:01:52Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/f9734bd6-d926-4f42-b954-39be9f480099/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2023-04-15T00:00:00Z",
+     "transcriptionDateTime": "2024-04-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "LanguageMarkdown",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/f9734bd6-d926-4f42-b954-39be9f480099?api-version=2025-10-15",
+   "displayName": "20220323",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2022-06-10T13:31:29Z",
+   "lastActionDateTime": "2022-06-10T14:35:53Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/a76090fa-bda7-4c64-a524-9c4b0860a168/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2027-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Language",
+      "LanguageMarkdown",
+      "Pronunciation",
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/a76090fa-bda7-4c64-a524-9c4b0860a168?api-version=2025-10-15",
+   "displayName": "20221013",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2022-11-29T08:19:01Z",
+   "lastActionDateTime": "2022-11-29T09:18:34Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/d1e3f9c9-a521-443a-aa57-c8f4f2f577e8/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2024-10-15T00:00:00Z",
+     "transcriptionDateTime": "2025-10-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/d1e3f9c9-a521-443a-aa57-c8f4f2f577e8?api-version=2025-10-15",
+   "displayName": "20230901",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2023-09-27T10:33:51Z",
+   "lastActionDateTime": "2023-09-27T10:45:14Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/b4ac668e-4889-41c8-b89c-6e5cf6c95cba/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2026-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": true
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/b4ac668e-4889-41c8-b89c-6e5cf6c95cba?api-version=2025-10-15",
+   "displayName": "20231107",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2023-11-23T08:14:11Z",
+   "lastActionDateTime": "2023-11-23T08:22:50Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/4f99466a-053e-4cbb-8a9e-a6acfd28bf60/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2027-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/4f99466a-053e-4cbb-8a9e-a6acfd28bf60?api-version=2025-10-15",
+   "displayName": "20240320 Batch Transcription",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2024-04-04T14:59:42Z",
+   "lastActionDateTime": "2024-04-04T15:02:56Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/33dd4504-5d6e-4bd3-9d0f-e74f34b84458/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2027-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": true
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/33dd4504-5d6e-4bd3-9d0f-e74f34b84458?api-version=2025-10-15",
+   "displayName": "20240410",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2024-05-06T15:46:49Z",
+   "lastActionDateTime": "2024-05-06T15:52:08Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/33716f4c-ef5c-426f-abe8-c39504ab1032/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-07-15T00:00:00Z",
+     "transcriptionDateTime": "2027-07-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "Acoustic"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display"
+     ]
+    },
+    "chargeForAdaptation": true
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/33716f4c-ef5c-426f-abe8-c39504ab1032?api-version=2025-10-15",
+   "displayName": "20240228 Whisper Large V2",
+   "description": "OpenAI Whisper Model in Azure AI Speech (Whisper v2-large)",
+   "locale": "en-US",
+   "createdDateTime": "2024-09-18T15:19:13Z",
+   "lastActionDateTime": "2024-09-18T15:42:36Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/122664e7-a72a-4e42-9045-a77881156749/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2025-07-15T00:00:00Z",
+     "transcriptionDateTime": "2027-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": true,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/122664e7-a72a-4e42-9045-a77881156749?api-version=2025-10-15",
+   "displayName": "20240503 Batch Transcription",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2024-10-29T10:08:23Z",
+   "lastActionDateTime": "2024-10-29T10:11:17Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/7c8fd590-7a18-48d4-acf9-f6762d8009b3/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2027-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": true
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/7c8fd590-7a18-48d4-acf9-f6762d8009b3?api-version=2025-10-15",
+   "displayName": "20241203",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2025-01-15T16:53:24Z",
+   "lastActionDateTime": "2025-01-15T17:08:22Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/44c41ca5-8c08-4759-9eb9-c374230f4ed8/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2026-07-15T00:00:00Z",
+     "transcriptionDateTime": "2027-07-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [],
+     "supportsTranscriptionsSubmit": false,
+     "supportsTranscriptionsTranscribe": true,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/44c41ca5-8c08-4759-9eb9-c374230f4ed8?api-version=2025-10-15",
+   "displayName": "20250525 Batch Non-verbatim Display Transcription GPU",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2025-06-04T05:03:42Z",
+   "lastActionDateTime": "2025-06-04T05:13:58Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/5bd335df-01c4-4814-ae33-7e56bf9f1b2a/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2026-10-15T00:00:00Z",
+     "transcriptionDateTime": "2027-10-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [],
+     "supportsTranscriptionsSubmit": false,
+     "supportsTranscriptionsTranscribe": true,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/5bd335df-01c4-4814-ae33-7e56bf9f1b2a?api-version=2025-10-15",
+   "displayName": "20250704 Batch Non-verbatim Display Transcription GPU",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2025-07-09T06:09:39Z",
+   "lastActionDateTime": "2025-07-09T06:17:54Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/5db5e596-9301-48b2-a8f7-3b7fe5adb50e/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2027-10-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [
+      "OutputFormatting"
+     ],
+     "supportsTranscriptionsSubmit": true,
+     "supportsTranscriptionsTranscribe": false,
+     "supportsEndpoints": true,
+     "supportsTranscriptionsOnSpeechContainers": true,
+     "supportedOutputFormats": [
+      "Display",
+      "Lexical"
+     ]
+    },
+    "chargeForAdaptation": true
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/5db5e596-9301-48b2-a8f7-3b7fe5adb50e?api-version=2025-10-15",
+   "displayName": "20250815",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2025-08-31T22:08:08Z",
+   "lastActionDateTime": "2025-08-31T22:16:32Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/218f73aa-4c14-4cd5-8150-ef55000a409e/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-01-15T00:00:00Z",
+     "transcriptionDateTime": "2028-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [],
+     "supportsTranscriptionsSubmit": false,
+     "supportsTranscriptionsTranscribe": true,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/218f73aa-4c14-4cd5-8150-ef55000a409e?api-version=2025-10-15",
+   "displayName": "20251212 Batch Non-verbatim Display Transcription GPU",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2025-12-19T01:53:06Z",
+   "lastActionDateTime": "2025-12-19T01:56:34Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/8ef336eb-dd35-4665-ad8b-0ed538b7be2c/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2027-10-15T00:00:00Z",
+     "transcriptionDateTime": "2028-10-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [],
+     "supportsTranscriptionsSubmit": false,
+     "supportsTranscriptionsTranscribe": true,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/8ef336eb-dd35-4665-ad8b-0ed538b7be2c?api-version=2025-10-15",
+   "displayName": "20260720 Ingraph S2S model",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2026-08-03T07:54:02Z",
+   "lastActionDateTime": "2026-08-03T07:57:19Z",
+   "status": "Succeeded"
+  },
+  {
+   "links": {
+    "manifest": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/762caec2-bf4d-4f65-9af2-558aca0815e2/manifest?api-version=2025-10-15"
+   },
+   "properties": {
+    "deprecationDates": {
+     "adaptationDateTime": "2028-01-15T00:00:00Z",
+     "transcriptionDateTime": "2029-01-15T00:00:00Z"
+    },
+    "features": {
+     "supportsAdaptationsWith": [],
+     "supportsTranscriptionsSubmit": false,
+     "supportsTranscriptionsTranscribe": true,
+     "supportsEndpoints": false,
+     "supportsTranscriptionsOnSpeechContainers": false,
+     "supportedOutputFormats": [
+      "Display"
+     ]
+    },
+    "chargeForAdaptation": false
+   },
+   "self": "https://brazilsouth.api.cognitive.microsoft.com/speechtotext/models/base/762caec2-bf4d-4f65-9af2-558aca0815e2?api-version=2025-10-15",
+   "displayName": "20261013 Ingraph S2S model (Highland)",
+   "description": "pt-BR base model",
+   "locale": "pt-BR",
+   "createdDateTime": "2026-10-28T03:53:04Z",
+   "lastActionDateTime": "2026-10-28T03:56:33Z",
+   "status": "Succeeded"
+  }
+ ]
+}
